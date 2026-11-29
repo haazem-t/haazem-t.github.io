@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 14 — Filmstrip</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap">
+<script>
+function phFallback(i){var d=document.createElement('div');d.className='ph';d.setAttribute('data-label',i.getAttribute('data-label')||'Photo');i.replaceWith(d);}
+</script>
+<style>
+*,*::before,*::after{ box-sizing:border-box; }
+:root{
+  --paper:#faf8f4; --ink:#14110f; --soft:#57514b; --faint:#70665a;
+  --line:#ded8ce; --accent:#a63d2f; --dark:#1c1815;
+  --d:"Newsreader",Georgia,serif; --s:"Inter",sans-serif; --e:cubic-bezier(.32,.72,0,1);
+}
+html,body{ height:100%; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--s);
+  font-size:16px; line-height:1.65; overflow:hidden; -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; display:block; }
+a{ color:var(--accent); text-decoration:none; }
+h1,h2{ margin:0; font-family:var(--d); font-weight:600; line-height:1.1; letter-spacing:-.015em; }
+p{ margin:0; }
+.lbl{ font-size:11px; font-weight:600; letter-spacing:.17em; text-transform:uppercase; color:var(--accent); }
+
+/* The strip */
+.strip{ display:flex; height:100svh; overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory; scrollbar-width:none; }
+.strip::-webkit-scrollbar{ display:none; }
+.pane{ flex:0 0 100vw; height:100svh; scroll-snap-align:start; position:relative;
+  display:flex; align-items:center; border-right:1px solid var(--line); }
+.pane--dark{ background:var(--dark); color:#f4efe7; border-right-color:#2c2621; }
+.pane--dark .soft{ color:#a89f92; }
+.pane--alt{ background:#f0ede7; }
+
+.in{ width:min(1140px,100%); margin-inline:auto; padding:0 clamp(26px,5vw,72px); }
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,72px); align-items:center; }
+.split__fig img, .split__fig .ph{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px; }
+.num{ font-family:var(--d); font-size:clamp(38px,5vw,66px); font-weight:600; color:var(--accent); line-height:1; margin-bottom:14px; }
+.pane h2{ font-size:clamp(26px,3.6vw,46px); }
+.soft{ color:var(--soft); max-width:40ch; margin-top:16px; }
+.go{ display:inline-block; margin-top:26px; font-size:11px; font-weight:600; letter-spacing:.14em;
+  text-transform:uppercase; border-bottom:2px solid var(--accent); padding-bottom:4px; color:var(--ink); }
+.pane--dark .go{ color:#f4efe7; }
+
+.open h1{ font-size:clamp(34px,5.6vw,72px); max-width:15ch; }
+.portrait{ width:92px; height:92px; border-radius:50%; object-fit:cover; margin-bottom:28px; border:1px solid var(--line); }
+
+.nums{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(24px,4vw,56px); max-width:620px; }
+.nums .n{ font-family:var(--d); font-size:clamp(34px,4.4vw,56px); font-weight:600; color:var(--accent); line-height:1; }
+.nums .k{ font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:#8b8177; margin-top:10px; }
+
+/* Rail + hint */
+.rail{ position:fixed; left:0; right:0; bottom:0; height:3px; background:rgba(0,0,0,.07); z-index:50; }
+.rail i{ display:block; height:100%; width:0; background:var(--accent); transition:width .25s var(--e); }
+.hint{ position:fixed; right:22px; bottom:22px; z-index:50; font-size:10.5px; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
+.dots{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:50; display:flex; gap:9px; }
+.dots button{ width:8px; height:8px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid var(--faint); background:transparent; transition:.25s var(--e); }
+.dots button.on{ background:var(--accent); border-color:var(--accent); transform:scale(1.4); }
+
+.ph{ background:#e7e1d6; display:grid; place-items:center; aspect-ratio:4/5; border-radius:6px;
+  font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#a0968a; }
+.ph::after{ content:attr(data-label); }
+
+/* Phones: a sideways page fights the thumb — go vertical */
+@media(max-width:860px){
+  body{ overflow:auto; }
+  .strip{ display:block; height:auto; overflow:visible; }
+  .pane{ flex:none; width:auto; height:auto; min-height:auto; padding:64px 0;
+    border-right:0; border-bottom:1px solid var(--line); }
+  .split{ grid-template-columns:1fr; }
+  .split__fig{ order:-1; }
+  .dots,.hint{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="strip" id="strip">
+
+  <section class="pane open">
+    <div class="in">
+      <img class="portrait" src="hazem.jpeg" alt="Hazem Turaani" data-label="Portrait" onerror="phFallback(this)">
+      <p class="lbl">Mechanical engineer · Ann Arbor</p>
+      <h1 style="margin-top:16px">I find what's about to fail, and fix it before it does.</h1>
+      <p class="soft" style="max-width:46ch">That's the job on refinery piping. It turned out to be the job on a judo mat too.</p>
+      <p class="go" style="border:0;padding:0;color:var(--faint)">Scroll sideways →</p>
+    </div>
+  </section>
+
+  <section class="pane">
+    <div class="in split">
+      <div>
+        <div class="num">01</div>
+        <p class="lbl">Engineering</p>
+        <h2 style="margin-top:10px">Keeping heavy industry standing up.</h2>
+        <p class="soft">Twice selected for a Department of Defense fellowship — once on rebuilding a runway in under eight hours, once on radiation shielding for the Navy. Today I clamp accelerometers onto live refinery piping.</p>
+        <a class="go" href="engineering.html">All engineering work</a>
+      </div>
+      <div class="split__fig"><img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)"></div>
+    </div>
+  </section>
+
+  <section class="pane pane--alt">
+    <div class="in split">
+      <div class="split__fig"><img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)"></div>
+      <div>
+        <div class="num">02</div>
+        <p class="lbl">The club</p>
+        <h2 style="margin-top:10px">A club from an empty room.</h2>
+        <p class="soft">No judo at Michigan, so I built it. Found the first members, imported the mats, and coached it to seven team championships. Still on the mat with them every week, unpaid.</p>
+        <a class="go" href="judo.html">The full judo story</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane">
+    <div class="in split">
+      <div>
+        <div class="num">03</div>
+        <p class="lbl">Abroad</p>
+        <h2 style="margin-top:10px">A dojo in every country.</h2>
+        <p class="soft">Three months each in Germany, Spain and Japan — studying, and finding a mat in all three. Plus one country I've never visited: the club's tatami, negotiated and imported from China.</p>
+        <a class="go" href="abroad.html">Where I've worked</a>
+      </div>
+      <div class="split__fig"><img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)"></div>
+    </div>
+  </section>
+
+  <section class="pane pane--dark">
+    <div class="in">
+      <p class="lbl" style="color:#c9705f">By the numbers</p>
+      <div class="nums" style="margin-top:34px">
+        <div><div class="n">2×</div><div class="k">DoD X-Force fellow</div></div>
+        <div><div class="n">7</div><div class="k">Championships</div></div>
+        <div><div class="n">3×</div><div class="k">State champion</div></div>
+        <div><div class="n">3rd</div><div class="k">Collegiate nationals</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane pane--alt">
+    <div class="in">
+      <p class="lbl">Contact</p>
+      <h2 style="margin-top:12px">Get in touch.</h2>
+      <p class="soft">Open to engineering roles, coaching conversations, and anyone trying to start a club of their own.</p>
+      <a class="go" href="mailto:hazemturaani@gmail.com">hazemturaani@gmail.com</a>
+      <p style="margin-top:38px;font-size:13px;color:var(--faint)">
+        <a href="engineering.html">Engineering</a> · <a href="judo.html">Judo</a> · <a href="abroad.html">Abroad</a>
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<div class="rail"><i id="bar"></i></div>
+<div class="dots" id="dots"></div>
+<p class="hint">Scroll · ← → keys</p>
+
+<script>
+const strip=document.getElementById('strip'), bar=document.getElementById('bar'),
+      dots=document.getElementById('dots'), panes=[...document.querySelectorAll('.pane')];
+const wide=()=>matchMedia('(min-width:861px)').matches;
+
+panes.forEach((p,i)=>{ const b=document.createElement('button'); b.setAttribute('aria-label','Panel '+(i+1));
+  b.onclick=()=>strip.scrollTo({left:i*strip.clientWidth,behavior:'smooth'}); dots.appendChild(b); });
+const btns=[...dots.children];
+
+function sync(){
+  if(!wide()) return;
+  const max=strip.scrollWidth-strip.clientWidth;
+  bar.style.width=(max?strip.scrollLeft/max*100:0)+'%';
+  const i=Math.round(strip.scrollLeft/strip.clientWidth);
+  btns.forEach((b,n)=>b.classList.toggle('on',n===i));
+}
+strip.addEventListener('scroll',sync,{passive:true});
+sync();
+
+/* Vertical wheel drives horizontal travel */
+strip.addEventListener('wheel',e=>{
+  if(!wide()) return;
+  if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)) return;
+  e.preventDefault();
+  strip.scrollLeft+=e.deltaY;
+},{passive:false});
+
+addEventListener('keydown',e=>{
+  if(!wide()) return;
+  if(e.key==='ArrowRight') strip.scrollBy({left:strip.clientWidth,behavior:'smooth'});
+  if(e.key==='ArrowLeft')  strip.scrollBy({left:-strip.clientWidth,behavior:'smooth'});
+});
+addEventListener('resize',sync);
+</script>
+</body>
+</html>

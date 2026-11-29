@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Hazem Turaani — Mechanical Engineer &amp; Judo Coach</title>
+<meta name="description" content="Mechanical engineer and founding coach of the University of Michigan judo club. Two Department of Defense X-Force fellowships, refinery asset integrity, and a dojo in every country.">
+<meta name="robots" content="noindex">
+<!-- ↑ remove the noindex line when this becomes your real index.html -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap">
+
+<link rel="stylesheet" href="v16.css">
+
+<script>
+/* Set the theme before anything paints, so there's no flash. */
+(function(){try{var t=localStorage.getItem('theme');
+  if(!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+/* A photo that isn't uploaded yet shows a quiet placeholder, not a broken icon. */
+function phFallback(i){var d=document.createElement('div');d.className='ph';
+  d.setAttribute('data-label',i.getAttribute('data-label')||'Photo');i.replaceWith(d);}
+</script>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+<header class="nav"><div class="wrap nav__in">
+  <a class="nav__n" href="index.html">Hazem Turaani</a>
+  <div class="nav__r">
+    <a href="engineering.html">Engineering</a>
+    <a href="judo.html">Judo</a>
+    <a href="abroad.html">Abroad</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+    <button class="tog" id="tog" aria-label="Switch between light and dark">◐</button>
+  </div>
+</div></header>
+
+<main>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero"><div class="wrap">
+  <p class="tag accent">Mechanical engineer · Ann Arbor</p>
+  <h1 style="margin-top:18px">Everything that fails <em>tells you first.</em></h1>
+  <p class="sub">My job is reading that signal on live refinery piping. Before that, two Department of Defense fellowships. Alongside it, a judo club I built from an empty room and still coach.</p>
+
+  <div class="scope">
+    <div class="scope__hd tag">
+      <span>CH1 · Small-bore connection · live</span>
+      <span class="on">● Acquiring</span>
+    </div>
+    <canvas id="wave"></canvas>
+  </div>
+
+  <!-- ═══ NUMBERS ═══ -->
+  <div class="count">
+    <div><div class="n">2×</div><div class="k">DoD X-Force fellow</div></div>
+    <div><div class="n">7</div><div class="k">Championships</div></div>
+    <div><div class="n">3×</div><div class="k">State champion</div></div>
+    <div><div class="n">3rd</div><div class="k">Collegiate nationals</div></div>
+  </div>
+
+  <!-- ═══ TILES ═══ -->
+  <div class="tiles rv">
+    <a class="tile" href="engineering.html">
+      <img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)">
+      <span class="tile__veil"></span>
+      <span class="tile__b">
+        <span class="tile__n">01</span>
+        <span class="tile__h">Engineering</span>
+        <span class="tile__d">Defense fellowships, refinery field work, research in Berlin</span>
+        <span class="tile__go">Enter →</span>
+      </span>
+    </a>
+    <a class="tile" href="judo.html">
+      <img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)">
+      <span class="tile__veil"></span>
+      <span class="tile__b">
+        <span class="tile__n">02</span>
+        <span class="tile__h">The club</span>
+        <span class="tile__d">Built from nothing, coached to seven championships</span>
+        <span class="tile__go">Enter →</span>
+      </span>
+    </a>
+    <a class="tile" href="abroad.html">
+      <img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)">
+      <span class="tile__veil"></span>
+      <span class="tile__b">
+        <span class="tile__n">03</span>
+        <span class="tile__h">Abroad</span>
+        <span class="tile__d">Germany, Spain, Japan — and one country I never visited</span>
+        <span class="tile__go">Enter →</span>
+      </span>
+    </a>
+  </div>
+</div></section>
+
+<!-- ═══════════════════ CHAPTER 01 ═══════════════════ -->
+<section class="slab slab--first"><div class="slab__n">01</div><div class="wrap slab__in rv">
+  <p class="tag accent">Engineering</p>
+  <h2>Keeping heavy industry standing up</h2>
+  <p class="body">Twice selected for a Department of Defense fellowship — once on rebuilding a runway in under eight hours, once on radiation shielding for the Navy. Today I clamp accelerometers onto live refinery piping and find the lines about to crack.</p>
+  <a class="go" href="engineering.html">All engineering work</a>
+</div></section>
+
+<!-- ═══════════════════ CHAPTER 02 ═══════════════════ -->
+<section class="slab"><div class="slab__n">02</div><div class="wrap slab__in rv">
+  <p class="tag accent">The club</p>
+  <h2>A club from an empty room</h2>
+  <p class="body">No judo at Michigan, so I built it. Found the first members, imported the mats from China, and coached. Seven team championships later I'm still on the mat with them every week, unpaid. Three state titles of my own along the way.</p>
+  <a class="go" href="judo.html">The full judo story</a>
+</div></section>
+
+<!-- ═══════════════════ CHAPTER 03 ═══════════════════ -->
+<section class="slab"><div class="slab__n">03</div><div class="wrap slab__in rv">
+  <p class="tag accent">Abroad</p>
+  <h2>A dojo in every country</h2>
+  <p class="body">Three months each in Germany, Spain and Japan — studying, and finding a mat in all three. Plus one country I have never visited: the club's tatami came from a Chinese manufacturer I negotiated with from a dorm room in Ann Arbor.</p>
+  <a class="go" href="abroad.html">Where I've worked</a>
+</div></section>
+
+<!-- ═══════════════════ JOURNEY ═══════════════════ -->
+<section class="sec" id="journey"><div class="wrap">
+  <div class="sec__hd rv">
+    <p class="tag accent">Journey</p>
+    <h2>How it went</h2>
+  </div>
+  <ol class="tl rv">
+    <li><div class="tl__y">2021</div><div>
+      <div class="tl__t">Started mechanical engineering</div>
+      <div class="tl__o">University of Michigan</div></div></li>
+    <li><div class="tl__y">2022</div><div>
+      <div class="tl__t">Founded the judo club</div>
+      <div class="tl__o">University of Michigan</div>
+      <div class="tl__d">Sourced and imported the mats, recruited the first members, began coaching.</div></div></li>
+    <li><div class="tl__y">2022</div><div>
+      <div class="tl__t">X-Force Fellowship</div>
+      <div class="tl__o">U.S. Air Force — Department of Defense</div>
+      <div class="tl__d">Agile Combat Deployment: runway repair and rapid construction. Northern Agility 22-1.</div></div></li>
+    <li><div class="tl__y">2022–2024</div><div>
+      <div class="tl__t">State champion, three years running</div>
+      <div class="tl__o">Meijer State Games of Michigan — United States Judo Federation</div></div></li>
+    <li><div class="tl__y">2023</div><div>
+      <div class="tl__t">X-Force Fellowship</div>
+      <div class="tl__o">U.S. Navy — NSWC Crane Division</div>
+      <div class="tl__d">Radiation shielding for microelectronics; cryogenic conductor insulation.</div></div></li>
+    <li><div class="tl__y">2023</div><div>
+      <div class="tl__t">Renewable energy research</div>
+      <div class="tl__o">Technische Universität Berlin — study abroad</div></div></li>
+    <li><div class="tl__y">2024</div><div>
+      <div class="tl__t">Third place, national collegiate championships</div>
+      <div class="tl__o">NCJA College and High School Championships</div></div></li>
+    <li><div class="tl__y">2024</div><div>
+      <div class="tl__t">Summer coursework in Madrid</div>
+      <div class="tl__o">Nebrija University — study abroad</div></div></li>
+    <li><div class="tl__y">2025</div><div>
+      <div class="tl__t">Graduated, B.S.E. Mechanical Engineering</div>
+      <div class="tl__o">University of Michigan</div></div></li>
+    <li><div class="tl__y">2025 — now</div><div>
+      <div class="tl__t">Field engineer</div>
+      <div class="tl__o">Asset integrity consultancy — refinery assets</div>
+      <div class="tl__d">Vibration measurement and remediation design on small-bore piping.</div></div></li>
+    <li><div class="tl__y">2026</div><div>
+      <div class="tl__t">NASA Proposal Writing and Evaluation Experience</div>
+      <div class="tl__o">NASA</div>
+      <div class="tl__d">Research, CAD and statistical analysis on the team proposal; trained as a reviewer.</div></div></li>
+    <li><div class="tl__y">Today</div><div>
+      <div class="tl__t">Still coaching, still competing</div>
+      <div class="tl__o">University of Michigan judo club</div></div></li>
+  </ol>
+</div></section>
+
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<section class="sec sec--hair" id="testimonials"><div class="wrap">
+  <div class="sec__hd rv">
+    <p class="tag accent">Testimonials</p>
+    <h2>What people say</h2>
+    <p class="body">From the people I've worked for, studied under, and coached. Ask each person for two or three sentences and paste them straight in.</p>
+  </div>
+  <div class="quotes rv" id="quotes">
+    <figure class="quote">
+      <div class="quote__m">"</div>
+      <p class="quote__t">[Quote from a manager or senior engineer at the consultancy — how you work on site, under pressure, with clients.]</p>
+      <figcaption class="quote__p"><div class="quote__n">[Name]</div><div class="quote__r">[Role], asset integrity consultancy</div></figcaption>
+    </figure>
+    <figure class="quote">
+      <div class="quote__m">"</div>
+      <p class="quote__t">[Quote from your TU Berlin research supervisor — technical ability, independence, working in a second language.]</p>
+      <figcaption class="quote__p"><div class="quote__n">[Name]</div><div class="quote__r">Research supervisor, TU Berlin</div></figcaption>
+    </figure>
+    <figure class="quote">
+      <div class="quote__m">"</div>
+      <p class="quote__t">[Quote from an athlete you coached — what changed for them, what you're like in their corner.]</p>
+      <figcaption class="quote__p"><div class="quote__n">[Name]</div><div class="quote__r">Club member and competitor</div></figcaption>
+    </figure>
+    <figure class="quote">
+      <div class="quote__m">"</div>
+      <p class="quote__t">[Quote from a club officer, rec sports administrator, or faculty advisor — what it took to get the club off the ground.]</p>
+      <figcaption class="quote__p"><div class="quote__n">[Name]</div><div class="quote__r">[Role], University of Michigan</div></figcaption>
+    </figure>
+    <figure class="quote">
+      <div class="quote__m">"</div>
+      <p class="quote__t">[Quote from an X-Force project sponsor or mentor — the strongest name on this list, so ask early and ask specifically.]</p>
+      <figcaption class="quote__p"><div class="quote__n">[Name]</div><div class="quote__r">X-Force project sponsor / mentor</div></figcaption>
+    </figure>
+  </div>
+  <div class="qnav rv">
+    <button class="qbtn" id="qPrev" aria-label="Previous testimonials">‹</button>
+    <button class="qbtn" id="qNext" aria-label="Next testimonials">›</button>
+  </div>
+</div></section>
+
+<!-- ═══════════════════ OFF THE CLOCK ═══════════════════ -->
+<section class="sec sec--hair"><div class="wrap">
+  <div class="sec__hd rv">
+    <p class="tag accent">Off the clock</p>
+    <h2>The rest of it</h2>
+  </div>
+  <div class="cols3 rv">
+    <div class="col">
+      <h3>Reading</h3>
+      <p>Mostly non-fiction. <em>The 4-Hour Workweek</em> is the one that actually changed something — I read it in 2018 and started paying attention to how people build things for themselves. <em>Atomic Habits</em> earned its reputation. Outside that, <em>Crime and Punishment</em> is the novel I keep coming back to.</p>
+    </div>
+    <div class="col">
+      <h3>Training</h3>
+      <p>Lifting heavy, most days that judo doesn't already have me on the mat. Badminton when I want to move without getting thrown.</p>
+    </div>
+    <div class="col">
+      <h3>Cars</h3>
+      <p>Started buying damaged cars with a friend in 2015, fixing them and selling them on. Since then: brakes and full system flushes on a Civic, a Chrysler 200 and an Elantra; engine mounts on an Odyssey; struts and suspension; aux and charging retrofits; and a complete front end on a Civic.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section class="sec" id="contact"><div class="wrap">
+  <div class="contact">
+    <div class="rv">
+      <p class="tag accent">Contact</p>
+      <h2 style="margin-top:12px;font-size:clamp(30px,5.4vw,70px)">Let's talk</h2>
+      <p class="body" style="color:var(--soft);max-width:42ch;margin-top:16px">Open to engineering roles, coaching conversations, and anyone trying to start a club of their own.</p>
+      <ul class="clist">
+        <li><span class="k">Email</span><a href="mailto:hazemturaani@gmail.com">hazemturaani@gmail.com</a></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/haazem-turaani-71045278/" target="_blank" rel="noopener">haazem-turaani</a></li>
+        <li><span class="k">In the press</span><a href="https://cfe.umich.edu/from-fixing-cars-to-launching-aircrafts-haazem-turaani-student-spotlight/" target="_blank" rel="noopener">Michigan Center for Entrepreneurship</a></li>
+        <li><span class="k">Location</span><span class="plain">Ann Arbor, Michigan · travels for site work</span></li>
+      </ul>
+      <a class="go go--hot" href="cv.pdf" download style="margin-top:30px">Download CV</a>
+    </div>
+
+    <!-- Paste your Formspree URL into action="" to start receiving messages. -->
+    <form class="form rv" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="field"><label for="name">Name</label>
+        <input id="name" name="name" type="text" required placeholder="Your name"></div>
+      <div class="field"><label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Write your message…"></textarea></div>
+      <button class="go" type="submit">Send message</button>
+      <p class="note">Connect this form to a free Formspree account to start receiving messages.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="foot"><div class="wrap in">
+  <span>© <span id="year">2026</span> Hazem Turaani</span>
+  <span><a href="engineering.html">Engineering</a><a href="judo.html">Judo</a><a href="abroad.html">Abroad</a></span>
+</div></footer>
+
+<script>
+/* Theme switch */
+const root=document.documentElement, tog=document.getElementById('tog');
+tog.addEventListener('click',()=>{
+  const next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme',next);
+  try{ localStorage.setItem('theme',next); }catch(e){}
+  paint();
+});
+
+/* Reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}),{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* Testimonial arrows */
+const quotes=document.getElementById('quotes');
+const step=()=>Math.min(quotes.clientWidth*.8,380);
+document.getElementById('qPrev').onclick=()=>quotes.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('qNext').onclick=()=>quotes.scrollBy({left: step(),behavior:'smooth'});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* The trace — ink on paper in light, an instrument in dark */
+const c=document.getElementById('wave'), x=c.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let w,h,t=0,col='#e8402a',glow=0;
+function paint(){ const cs=getComputedStyle(root);
+  col=cs.getPropertyValue('--trace').trim()||'#e8402a';
+  glow=parseFloat(cs.getPropertyValue('--glow'))||0; }
+function size(){ const r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  c.width=r.width*d; c.height=r.height*d; x.setTransform(d,0,0,d,0,0); w=r.width; h=r.height; }
+function draw(){
+  x.clearRect(0,0,w,h);
+  const fade=Math.max(0,1-scrollY/620), amp=(h*.3)*(.4+.6*fade);
+  x.lineWidth=1.7; x.strokeStyle=col; x.shadowColor=col; x.shadowBlur=glow;
+  x.beginPath();
+  for(let i=0;i<=w;i++){
+    const p=i/w*Math.PI*2;
+    const y=h/2 + Math.sin(p*3+t)*amp*.55 + Math.sin(p*7.3+t*1.7)*amp*.26
+            + Math.sin(p*17+t*2.6)*amp*.1 + (Math.random()-.5)*amp*.05;
+    i?x.lineTo(i,y):x.moveTo(i,y);
+  }
+  x.stroke(); x.shadowBlur=0;
+  if(!reduce){ t+=.028; requestAnimationFrame(draw); }
+}
+paint(); size(); addEventListener('resize',size); draw();
+</script>
+</body>
+</html>

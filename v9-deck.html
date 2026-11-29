@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 9 — Deck</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+function phFallback(i){var d=document.createElement('div');d.className='ph';d.setAttribute('data-label',i.getAttribute('data-label')||'Photo');i.replaceWith(d);}
+</script>
+<style>
+/* ── Deck: every section is one screen that snaps into place. ───────── */
+html{ scroll-snap-type:y mandatory; scroll-behavior:smooth; }
+body{ margin:0; }
+
+.slide{ min-height:100svh; scroll-snap-align:start; scroll-snap-stop:always;
+  display:flex; align-items:center; position:relative; overflow:hidden; }
+.slide--alt{ background:var(--bg-alt); }
+.slide--dark{ background:var(--bg-dark); color:#f4efe7; }
+.slide--dark .lede,.slide--dark .body{ color:#a89f92; }
+.slide--dark .eyebrow{ color:var(--accent-lt); }
+
+/* split slide: picture one half, words the other */
+.split{ display:grid; grid-template-columns:1fr 1fr; width:100%; min-height:100svh; align-items:center; }
+.split__media{ height:100svh; overflow:hidden; background:#e7e1d6; }
+.split__media img, .split__media .ph{ width:100%; height:100%; object-fit:cover; }
+.split__text{ padding:clamp(34px,5vw,80px); }
+.split--flip .split__media{ order:2; }
+@media(max-width:880px){
+  .split{ grid-template-columns:1fr; min-height:auto; }
+  .split__media{ height:38svh; }
+  .split--flip .split__media{ order:0; }
+  .slide{ min-height:auto; padding:0; }
+  html{ scroll-snap-type:none; }   /* snapping on a phone fights the thumb */
+}
+
+.num{ font-family:var(--font-disp); font-size:clamp(38px,4.6vw,62px); font-weight:600;
+  font-variation-settings:"opsz" 58; line-height:1; color:var(--accent); margin-bottom:16px; }
+.split__text .h2{ margin-bottom:16px; }
+.split__text .body{ max-width:44ch; font-size:17px; line-height:1.7; }
+.split__text .door{ margin-top:28px; }
+
+/* progress rail down the right edge */
+.rail{ position:fixed; right:22px; top:50%; transform:translateY(-50%); z-index:60;
+  display:flex; flex-direction:column; gap:11px; }
+.rail a{ width:8px; height:8px; border-radius:50%; border:1px solid var(--ink-faint);
+  display:block; transition:.3s var(--ease); }
+.rail a.on{ background:var(--accent); border-color:var(--accent); transform:scale(1.35); }
+@media(max-width:880px){ .rail{ display:none; } }
+
+.centre{ width:100%; text-align:center; }
+.centre .lede{ max-width:46ch; margin-inline:auto; }
+.hint{ position:absolute; left:50%; bottom:28px; transform:translateX(-50%);
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); }
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-label="Sections">
+  <a href="#s0" data-s="s0" class="on" aria-label="Intro"></a>
+  <a href="#s1" data-s="s1" aria-label="Engineering"></a>
+  <a href="#s2" data-s="s2" aria-label="The club"></a>
+  <a href="#s3" data-s="s3" aria-label="Abroad"></a>
+  <a href="#s4" data-s="s4" aria-label="Numbers"></a>
+  <a href="#s5" data-s="s5" aria-label="Contact"></a>
+</nav>
+
+<main>
+
+<section class="slide" id="s0">
+  <div class="wrap centre">
+    <img class="hero__portrait" src="hazem.jpeg" alt="Hazem Turaani" data-ph="hero__portrait" onerror="phFallback(this)">
+    <h1 class="display" style="max-width:15ch;margin-inline:auto">Mechanical engineer. Founding judo coach.</h1>
+    <p class="lede" style="margin-top:24px">I measure vibration on refinery piping for a living, and I coach the judo club I founded at the University of Michigan.</p>
+  </div>
+  <span class="hint">Scroll</span>
+</section>
+
+<section class="slide" id="s1">
+  <div class="split">
+    <div class="split__media"><img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)"></div>
+    <div class="split__text">
+      <div class="num">01</div>
+      <p class="eyebrow">Engineering</p>
+      <h2 class="h2">Keeping heavy industry standing up.</h2>
+      <p class="body">Twice selected for a Department of Defense fellowship — once on rebuilding a runway in under eight hours, once on radiation shielding for the Navy. Today I clamp sensors onto live refinery piping and find the lines about to crack.</p>
+      <p class="door"><a class="btn btn--ghost btn--more" href="engineering.html">All engineering work</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--alt" id="s2">
+  <div class="split split--flip">
+    <div class="split__media"><img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)"></div>
+    <div class="split__text">
+      <div class="num">02</div>
+      <p class="eyebrow">The club</p>
+      <h2 class="h2">I started a club from an empty room.</h2>
+      <p class="body">There was no judo at Michigan, so I built it — found the members, imported the mats, and coached. Seven team championships later I'm still on the mat with them, unpaid, every week. Three state titles of my own along the way.</p>
+      <p class="door"><a class="btn btn--ghost btn--more" href="judo.html">The full judo story</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="split">
+    <div class="split__media"><img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)"></div>
+    <div class="split__text">
+      <div class="num">03</div>
+      <p class="eyebrow">Abroad</p>
+      <h2 class="h2">A dojo in every country.</h2>
+      <p class="body">Three months each in Germany, Spain and Japan — studying, and finding a mat in all three. Plus one country I've never visited: the club's tatami came from a Chinese manufacturer I negotiated with from a dorm room in Ann Arbor.</p>
+      <p class="door"><a class="btn btn--ghost btn--more" href="abroad.html">Where I've worked</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--dark" id="s4">
+  <div class="wrap centre">
+    <p class="eyebrow">By the numbers</p>
+    <div class="stats__grid" style="margin-top:28px">
+      <div class="stat"><div class="stat__num">2×</div><div class="stat__label">DoD X-Force fellow</div></div>
+      <div class="stat"><div class="stat__num">7</div><div class="stat__label">Championships</div></div>
+      <div class="stat"><div class="stat__num">3×</div><div class="stat__label">State champion</div></div>
+      <div class="stat"><div class="stat__num">3rd</div><div class="stat__label">Collegiate nationals</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide slide--alt" id="s5">
+  <div class="wrap centre">
+    <h2 class="h2">Get in touch.</h2>
+    <p class="lede" style="margin-top:16px">Open to engineering roles, coaching conversations, and anyone trying to start a club of their own.</p>
+    <div class="band__cta" style="margin-top:30px">
+      <a class="btn btn--primary" href="mailto:hazemturaani@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="cv.pdf" download>Download CV</a>
+    </div>
+    <p style="margin-top:44px;font-size:13px;color:var(--ink-faint)">
+      <a href="engineering.html">Engineering</a> · <a href="judo.html">Judo</a> · <a href="abroad.html">Abroad</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<script>
+const dots=[...document.querySelectorAll('.rail a')];
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ dots.forEach(d=>d.classList.toggle('on', d.dataset.s===e.target.id)); } });
+},{threshold:.55});
+document.querySelectorAll('.slide').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

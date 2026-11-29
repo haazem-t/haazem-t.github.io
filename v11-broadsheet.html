@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 11 — Broadsheet</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@500;600&display=swap">
+<script>
+function phFallback(i){var d=document.createElement('div');d.className='ph';d.setAttribute('data-label',i.getAttribute('data-label')||'Photo');i.replaceWith(d);}
+</script>
+<style>
+*,*::before,*::after{ box-sizing:border-box; }
+:root{
+  --paper:#f7f4ec; --ink:#16130f; --soft:#4b453c; --faint:#857c6e;
+  --rule:#16130f; --hair:#cdc5b6; --red:#9d2222;
+  --d:"Playfair Display",Georgia,serif; --b:"Source Serif 4",Georgia,serif; --s:"Inter",sans-serif;
+  --e:cubic-bezier(.32,.72,0,1);
+}
+html{ scroll-behavior:smooth; scroll-padding-top:20px; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--b);
+  font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; display:block; }
+a{ color:var(--ink); text-decoration:none; }
+p{ margin:0; }
+h1,h2,h3{ margin:0; font-family:var(--d); font-weight:800; line-height:1.02; letter-spacing:-.015em; }
+.wrap{ max-width:1180px; margin-inline:auto; padding-inline:26px; }
+.lbl{ font-family:var(--s); font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; }
+
+/* Masthead */
+.mast{ padding:34px 0 0; }
+.mast__top{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  padding-bottom:10px; color:var(--faint); }
+.mast h1{ font-family:var(--d); font-weight:900; font-size:clamp(40px,10vw,118px);
+  text-align:center; letter-spacing:-.02em; line-height:.9;
+  border-top:3px solid var(--rule); border-bottom:1px solid var(--rule); padding:16px 0 14px; }
+.mast__sub{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  padding:9px 0; border-bottom:3px solid var(--rule); color:var(--soft); }
+
+/* Lede story */
+.lede{ padding:30px 0 0; }
+.lede .kick{ color:var(--red); text-align:center; }
+.lede h2{ font-size:clamp(28px,5.2vw,58px); text-align:center; max-width:21ch;
+  margin:12px auto 0; line-height:1.03; }
+.lede .deck{ text-align:center; max-width:60ch; margin:16px auto 0; color:var(--soft);
+  font-size:clamp(16px,1.8vw,19px); font-style:italic; }
+.lede figure{ margin:26px 0 0; }
+.lede figcaption{ font-family:var(--s); font-size:11px; color:var(--faint);
+  padding-top:8px; border-top:1px solid var(--hair); margin-top:9px; }
+
+/* Columns */
+.cols{ columns:3; column-gap:30px; column-rule:1px solid var(--hair);
+  padding:26px 0 36px; border-top:1px solid var(--rule); margin-top:30px; text-align:justify;
+  hyphens:auto; }
+@media(max-width:980px){ .cols{ columns:2; } }
+@media(max-width:620px){ .cols{ columns:1; text-align:left; } }
+.cols p{ margin:0 0 1em; }
+.cols p:first-of-type::first-letter{ font-family:var(--d); font-weight:900; float:left;
+  font-size:4.2em; line-height:.84; padding:4px 10px 0 0; color:var(--red); }
+.cols h3{ font-family:var(--s); font-size:11px; font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--red); margin:1.4em 0 .5em; break-after:avoid; }
+.cols a{ border-bottom:1px solid var(--red); }
+
+/* Below-fold stories */
+.row{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px;
+  border-top:3px solid var(--rule); padding-top:24px; }
+@media(max-width:880px){ .row{ grid-template-columns:1fr; gap:34px; } }
+.story{ border-left:1px solid var(--hair); padding-left:22px; }
+.story:first-child{ border-left:0; padding-left:0; }
+@media(max-width:880px){ .story{ border-left:0; padding-left:0; border-top:1px solid var(--hair); padding-top:24px; } .story:first-child{ border-top:0; padding-top:0; } }
+.story .no{ font-family:var(--s); font-size:10px; font-weight:600; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--red); }
+.story h3{ font-family:var(--d); font-weight:800; font-size:clamp(20px,2.3vw,27px); margin:9px 0 10px; line-height:1.08; }
+.story p{ color:var(--soft); font-size:15px; }
+.story img, .story .ph{ width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:13px; }
+.story .go{ display:inline-block; margin-top:12px; font-family:var(--s); font-size:11px;
+  font-weight:600; letter-spacing:.14em; text-transform:uppercase; border-bottom:1px solid var(--red); padding-bottom:2px; }
+
+/* Figures box */
+.figs{ border-block:3px solid var(--rule); margin-top:38px; display:grid; grid-template-columns:repeat(4,1fr); }
+.figs div{ padding:22px 18px 26px; border-left:1px solid var(--hair); }
+.figs div:first-child{ border-left:0; padding-left:0; }
+.figs .n{ font-family:var(--d); font-weight:900; font-size:clamp(28px,4vw,48px); line-height:1; }
+.figs .k{ font-family:var(--s); font-size:10px; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--faint); margin-top:10px; }
+@media(max-width:760px){ .figs{ grid-template-columns:repeat(2,1fr); } .figs div:nth-child(odd){ border-left:0; padding-left:0; } .figs div:nth-child(n+3){ border-top:1px solid var(--hair); } }
+
+.end{ padding:40px 0 54px; text-align:center; }
+.end h2{ font-size:clamp(24px,3.6vw,42px); }
+.end p{ color:var(--soft); max-width:46ch; margin:12px auto 0; }
+.end a.mail{ display:inline-block; margin-top:18px; font-family:var(--s); font-size:12px;
+  font-weight:600; letter-spacing:.14em; text-transform:uppercase; border-bottom:2px solid var(--red); padding-bottom:3px; }
+
+.foot{ border-top:1px solid var(--rule); padding:16px 0 40px; font-family:var(--s);
+  font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
+.foot .in{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.foot a{ color:var(--faint); margin-left:18px; }
+
+.ph{ background:#e7e1d4; display:grid; place-items:center; aspect-ratio:4/3;
+  font-family:var(--s); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#aaa193; }
+.ph::after{ content:attr(data-label); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="mast__top lbl">
+    <span>Ann Arbor, Michigan</span>
+    <span>Vol. I · No. 1</span>
+  </div>
+  <h1>Hazem Turaani</h1>
+  <div class="mast__sub lbl">
+    <span>Mechanical Engineer</span>
+    <span>Asset Integrity · Vibration</span>
+    <span>Founding Judo Coach</span>
+  </div>
+</header>
+
+<main>
+
+<section class="lede">
+  <p class="kick lbl">The front page</p>
+  <h2>He goes and does the thing.</h2>
+  <p class="deck">Two Department of Defense fellowships, a judo club built from an empty room, and a pallet of tatami cleared through customs from a dorm room in Ann Arbor.</p>
+
+  <figure>
+    <img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)">
+    <figcaption>NORTHERN AGILITY 22-1 — a stretch of Michigan highway serving as an active runway. Turaani spent eight days on site interviewing the civil engineers who would have to rebuild one for real.</figcaption>
+  </figure>
+
+  <div class="cols">
+    <p>In 2022 the United States Air Force posed a blunt question to six engineering students: repair a damaged runway, or build a new one, in under eight hours. Hazem Turaani was one of them.</p>
+    <p>He interviewed civil engineers, firefighters and pilots at K.I. Sawyer about what actually slows a repair down. He called equipment manufacturers to find out what their machines could do in a field rather than in a brochure. And he ran the numbers on how thick a surface must be to take a fighter landing on it.</p>
+    <h3>Selected twice</h3>
+    <p>He returned the following summer, this time with the Navy at Naval Surface Warfare Center, Crane Division, working on radiation shielding for microelectronics and insulation for conductors at cryogenic temperatures.</p>
+    <p>Today the work is quieter and closer to the ground. Piping in a refinery is never still; pumps and flow turbulence shake it constantly, and the small branch lines fail first. Turaani travels to the units, clamps accelerometers onto those connections while the plant runs, and screens the readings against API limits.</p>
+    <h3>The other half</h3>
+    <p>Alongside all of it sits a judo club that did not exist until he made it. <a href="judo.html">Seven team championships</a> later he is still on the mat every week, unpaid.</p>
+  </div>
+</section>
+
+<section class="row">
+  <article class="story">
+    <img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)">
+    <p class="no">Story Two</p>
+    <h3>A club from an empty room</h3>
+    <p>No judo at Michigan, so he built it. Found the first ten members, imported the mats, and coached. The club now runs about fifty strong and sends twenty-four competitors where it once sent three.</p>
+    <a class="go" href="judo.html">Read on</a>
+  </article>
+
+  <article class="story">
+    <img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)">
+    <p class="no">Story Three</p>
+    <h3>A dojo in every country</h3>
+    <p>Three months each in Germany, Spain and Japan — studying, and finding a mat in all three. Plus one country he has never visited: the club's tatami, negotiated and cleared from a dorm room.</p>
+    <a class="go" href="abroad.html">Read on</a>
+  </article>
+
+  <article class="story">
+    <p class="no">Story Four</p>
+    <h3>On site, on the pipe</h3>
+    <p>Roughly four refinery sites a year — North Dakota, Kentucky, Minnesota, Michigan, California. Accelerometers on live small-bore connections, screened against API acceptance criteria, remediation designed from the data.</p>
+    <a class="go" href="engineering.html">Read on</a>
+  </article>
+</section>
+
+<section class="figs">
+  <div><div class="n">2×</div><div class="k">DoD X-Force fellow</div></div>
+  <div><div class="n">7</div><div class="k">Championships</div></div>
+  <div><div class="n">3×</div><div class="k">State champion</div></div>
+  <div><div class="n">3rd</div><div class="k">Collegiate nationals</div></div>
+</section>
+
+<section class="end" id="contact">
+  <p class="lbl" style="color:var(--red)">Correspondence</p>
+  <h2 style="margin-top:10px">Get in touch.</h2>
+  <p>Open to engineering roles, coaching conversations, and anyone trying to start a club of their own.</p>
+  <a class="mail" href="mailto:hazemturaani@gmail.com">hazemturaani@gmail.com</a>
+</section>
+</main>
+
+<footer class="foot"><div class="in">
+  <span>© 2026 Hazem Turaani</span>
+  <span><a href="engineering.html">Engineering</a><a href="judo.html">Judo</a><a href="abroad.html">Abroad</a></span>
+</div></footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 13 — Terminal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+*,*::before,*::after{ box-sizing:border-box; }
+:root{
+  --bg:#07090b; --panel:#0c1013; --line:#1d262c;
+  --ink:#c8d6cf; --dim:#6c8079; --faint:#44544e;
+  --p:#4ade80; --amber:#fbbf24; --cyan:#38bdf8;
+  --m:"IBM Plex Mono",ui-monospace,monospace;
+}
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--m);
+  font-size:14px; line-height:1.72; -webkit-font-smoothing:antialiased; }
+a{ color:var(--cyan); text-decoration:none; border-bottom:1px solid rgba(56,189,248,.35); }
+a:hover{ border-bottom-color:var(--cyan); }
+.shell{ max-width:980px; margin:0 auto; min-height:100svh; display:flex; flex-direction:column;
+  border-left:1px solid var(--line); border-right:1px solid var(--line); background:var(--panel); }
+
+/* CRT chrome */
+.bar{ display:flex; align-items:center; gap:9px; padding:10px 16px; border-bottom:1px solid var(--line);
+  font-size:11px; letter-spacing:.1em; color:var(--faint); position:sticky; top:0; background:var(--panel); z-index:5; }
+.dot{ width:9px; height:9px; border-radius:50%; background:#2a3a34; }
+.dot--g{ background:var(--p); }
+.bar span{ margin-left:auto; }
+
+.scan{ position:fixed; inset:0; pointer-events:none; z-index:40;
+  background:repeating-linear-gradient(to bottom, rgba(255,255,255,.016) 0 1px, transparent 1px 3px); }
+
+.out{ flex:1; padding:22px 16px 10px; }
+.ln{ white-space:pre-wrap; word-break:break-word; }
+.dimtx{ color:var(--dim); }
+.p{ color:var(--p); }
+.am{ color:var(--amber); }
+.hd{ color:var(--p); font-weight:600; letter-spacing:.06em; }
+.sep{ color:var(--faint); }
+
+/* Prompt */
+.form{ display:flex; align-items:center; gap:10px; padding:12px 16px 18px; border-top:1px solid var(--line);
+  position:sticky; bottom:0; background:var(--panel); }
+.ps1{ color:var(--p); white-space:nowrap; }
+input{ flex:1; background:transparent; border:0; outline:0; color:var(--ink);
+  font-family:var(--m); font-size:14px; caret-color:var(--p); }
+
+/* Clickable menu so nobody has to guess */
+.menu{ display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 16px; }
+.menu button{ font-family:var(--m); font-size:11.5px; letter-spacing:.06em; cursor:pointer;
+  background:transparent; color:var(--dim); border:1px solid var(--line); padding:6px 12px;
+  border-radius:2px; transition:.15s; }
+.menu button:hover{ border-color:var(--p); color:var(--p); }
+
+.foot{ padding:12px 16px 20px; font-size:10.5px; letter-spacing:.1em; color:var(--faint);
+  border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.foot a{ color:var(--faint); border:0; margin-left:16px; }
+@media(max-width:640px){ .out{ font-size:13px; } input{ font-size:13px; } }
+</style>
+</head>
+<body>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="shell">
+  <div class="bar">
+    <span class="dot dot--g"></span><span class="dot"></span><span class="dot"></span>
+    &nbsp;turaani@ann-arbor: ~
+    <span>ssh · 80×24</span>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+
+  <div class="menu" id="menu"></div>
+
+  <form class="form" id="form" autocomplete="off">
+    <span class="ps1">turaani@ann-arbor:~$</span>
+    <input id="in" aria-label="Command" spellcheck="false">
+  </form>
+
+  <div class="foot">
+    <span>© 2026 Hazem Turaani</span>
+    <span><a href="engineering.html">engineering</a><a href="judo.html">judo</a><a href="abroad.html">abroad</a></span>
+  </div>
+</div>
+
+<script>
+const out=document.getElementById('out'), form=document.getElementById('form'),
+      inp=document.getElementById('in'), menu=document.getElementById('menu');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const DATA={
+  about:[
+    ['hd','ABOUT'],
+    ['','Mechanical engineer. Founding coach of the University of Michigan judo club.'],
+    ['',''],
+    ['','I measure vibration on live refinery piping and find the lines about to'],
+    ['','crack. Before that, two Department of Defense fellowships. Alongside it,'],
+    ['','a judo club I built from an empty room and still coach, unpaid.'],
+    ['',''],
+    ['dimtx','Try: engineering · judo · abroad · stats · contact']
+  ],
+  engineering:[
+    ['hd','ENGINEERING'],
+    ['am','2022  X-Force Fellowship — U.S. Air Force'],
+    ['','      Rebuild a damaged runway, or build one, in under eight hours.'],
+    ['','      Eight days at Northern Agility 22-1 where a Michigan highway'],
+    ['','      became an active runway. Interviews, equipment scouting, and'],
+    ['','      the surface-thickness calculations. Delivered a proof of concept.'],
+    ['',''],
+    ['am','2023  X-Force Fellowship — U.S. Navy, NSWC Crane'],
+    ['','      Radiation shielding for microelectronics; cryogenic insulation.'],
+    ['','      Silicon wafer damage research; LAMMPS lattice simulation.'],
+    ['',''],
+    ['am','2025  Field engineer — asset integrity'],
+    ['','      Accelerometers on live small-bore connections, screened against'],
+    ['','      API limits. Remediation designed from the data. ~4 sites a year.'],
+    ['',''],
+    ['link','engineering.html|read the full page']
+  ],
+  judo:[
+    ['hd','JUDO'],
+    ['','There was no judo club at Michigan. I started one in 2022 — found the'],
+    ['','ten members the university required, imported 64 m² of tatami from a'],
+    ['','manufacturer in China, cleared it through customs myself, and coached.'],
+    ['',''],
+    ['am','  7  team championships as head coach'],
+    ['am','  3  consecutive state titles of my own'],
+    ['am','3rd  NCJA College and High School Championships, 2024'],
+    ['',''],
+    ['','First competition entry: three people. Now twenty-four. Still unpaid.'],
+    ['',''],
+    ['link','judo.html|read the full page']
+  ],
+  abroad:[
+    ['hd','ABROAD'],
+    ['am','Germany  ~3 months · TU Berlin · renewable energy research · trained'],
+    ['am','Spain    ~3 months · Nebrija, Madrid · trained'],
+    ['am','Japan    ~3 months · went for the judo'],
+    ['am','China    never visited — negotiated and imported the club mats'],
+    ['',''],
+    ['','A dojo in every country. Judo turns out to be the fastest way into a'],
+    ['','place: you cannot speak the language, but you can bow and get thrown.'],
+    ['',''],
+    ['link','abroad.html|read the full page']
+  ],
+  stats:[
+    ['hd','STATS'],
+    ['p','  fellowships ......... 2×   Department of Defense X-Force'],
+    ['p','  championships ....... 7    as head coach'],
+    ['p','  state titles ........ 3×   consecutive'],
+    ['p','  collegiate .......... 3rd  NCJA nationals, 2024'],
+    ['p','  countries lived in .. 3    + 1 imported from'],
+    ['p','  grade ............... ikyu']
+  ],
+  contact:[
+    ['hd','CONTACT'],
+    ['link','mailto:hazemturaani@gmail.com|hazemturaani@gmail.com'],
+    ['link','https://www.linkedin.com/in/haazem-turaani-71045278/|linkedin.com/in/haazem-turaani'],
+    ['','Ann Arbor, Michigan · travels for site work'],
+    ['',''],
+    ['dimtx','Open to engineering roles, coaching conversations, and anyone'],
+    ['dimtx','trying to start a club of their own.']
+  ],
+  help:[
+    ['hd','COMMANDS'],
+    ['','  about         who I am'],
+    ['','  engineering   fellowships, field work, research'],
+    ['','  judo          the club, coaching, competing'],
+    ['','  abroad        Germany, Spain, Japan, China'],
+    ['','  stats         the numbers'],
+    ['','  contact       how to reach me'],
+    ['','  cv            download the PDF'],
+    ['','  clear         clear the screen'],
+    ['',''],
+    ['dimtx','Or just click a button below the prompt.']
+  ]
+};
+const CMDS=['about','engineering','judo','abroad','stats','contact','cv','help','clear'];
+
+CMDS.forEach(c=>{ const b=document.createElement('button'); b.textContent=c;
+  b.onclick=()=>{ inp.value=c; form.requestSubmit(); }; menu.appendChild(b); });
+
+function line(cls,txt){
+  const d=document.createElement('div'); d.className='ln '+(cls==='link'?'':cls);
+  if(cls==='link'){ const [href,label]=txt.split('|');
+    const a=document.createElement('a'); a.href=href; a.textContent='→ '+label; d.appendChild(a); }
+  else d.textContent=txt;
+  out.appendChild(d); return d;
+}
+function block(key){ (DATA[key]||[]).forEach(([c,t])=>line(c,t)); line('',''); }
+function echo(cmd){ const d=line('','');
+  d.innerHTML='<span class="p">turaani@ann-arbor:~$</span> '+cmd.replace(/[<>&]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[m])); }
+
+function run(raw){
+  const cmd=raw.trim().toLowerCase();
+  if(!cmd) return;
+  echo(cmd);
+  if(cmd==='clear'){ out.innerHTML=''; return; }
+  if(cmd==='cv'){ line('dimtx','Downloading cv.pdf …'); line('link','cv.pdf|cv.pdf'); line('',''); return; }
+  if(cmd==='ls'){ line('p',CMDS.join('   ')); line('',''); return; }
+  if(DATA[cmd]) block(cmd);
+  else { line('am','command not found: '+cmd); line('dimtx','type `help` or click a button below.'); line('',''); }
+  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+form.addEventListener('submit',e=>{ e.preventDefault(); run(inp.value); inp.value=''; });
+
+/* Boot */
+const BOOT=[
+  ['dimtx','turaani.sh v2.0 — Ann Arbor, Michigan'],
+  ['dimtx','loading profile ......................... ok'],
+  ['dimtx','mounting /engineering /judo /abroad ..... ok'],
+  ['',''],
+  ['p','Mechanical engineer. Founding judo coach.'],
+  ['','I find what is about to fail, and fix it before it does.'],
+  ['',''],
+  ['dimtx','Type a command, or click one below. Start with `about`.'],
+  ['','']
+];
+let i=0;
+(function boot(){
+  if(i>=BOOT.length){ inp.focus(); return; }
+  line(BOOT[i][0],BOOT[i][1]); i++;
+  reduce?boot():setTimeout(boot,130);
+})();
+document.addEventListener('click',e=>{ if(!e.target.closest('a,button')) inp.focus(); });
+</script>
+</body>
+</html>

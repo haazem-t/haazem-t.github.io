@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 10 — Signal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<script>
+function phFallback(i){var d=document.createElement('div');d.className='ph';d.setAttribute('data-label',i.getAttribute('data-label')||'Photo');i.replaceWith(d);}
+</script>
+<style>
+*,*::before,*::after{ box-sizing:border-box; }
+:root{
+  --bg:#05080a; --panel:#0a1014; --line:#16242b; --grid:#0e1a20;
+  --ink:#dceaf0; --soft:#7e97a2; --faint:#4f666f;
+  --trace:#39e6c3; --warn:#ffb020;
+  --m:"IBM Plex Mono",monospace; --s:"Inter",sans-serif; --e:cubic-bezier(.32,.72,0,1);
+}
+html{ scroll-behavior:smooth; scroll-padding-top:64px; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--s);
+  font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; display:block; }
+a{ color:var(--trace); text-decoration:none; }
+h1,h2,h3{ margin:0; font-weight:700; letter-spacing:-.03em; line-height:1.05; }
+p{ margin:0; }
+.wrap{ max-width:1180px; margin-inline:auto; padding-inline:24px; }
+.m{ font-family:var(--m); font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+
+.nav{ position:fixed; inset:0 0 auto 0; height:52px; z-index:90;
+  background:rgba(5,8,10,.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.nav__in{ height:100%; display:flex; align-items:center; justify-content:space-between; }
+.nav__n{ font-family:var(--m); font-weight:600; font-size:12.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink); }
+.nav ul{ display:flex; gap:22px; list-style:none; margin:0; padding:0; }
+.nav ul a{ font-family:var(--m); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); }
+.nav ul a:hover{ color:var(--trace); }
+@media(max-width:720px){ .nav ul{ gap:11px; } .nav ul a{ font-size:9px; letter-spacing:.04em; } }
+
+/* Scope screen */
+.scope{ position:relative; padding:104px 0 0; }
+.scope__screen{ position:relative; border:1px solid var(--line); background:
+  linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 40px,
+  linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/56px 100%,
+  var(--panel); }
+.scope__hd{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:9px 16px; border-bottom:1px solid var(--line); color:var(--faint); }
+.scope__hd .on{ color:var(--trace); }
+canvas{ display:block; width:100%; height:230px; }
+@media(max-width:700px){ canvas{ height:160px; } }
+.scope__ft{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
+.scope__ft div{ padding:12px 16px; border-left:1px solid var(--line); }
+.scope__ft div:first-child{ border-left:0; }
+.scope__ft .k{ font-family:var(--m); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+.scope__ft .v{ font-family:var(--m); font-size:15px; color:var(--trace); margin-top:5px; }
+@media(max-width:700px){ .scope__ft{ grid-template-columns:repeat(2,1fr); } .scope__ft div:nth-child(odd){ border-left:0; } .scope__ft div:nth-child(n+3){ border-top:1px solid var(--line); } }
+
+.lead{ padding:54px 0 76px; }
+.lead h1{ font-size:clamp(34px,6vw,74px); max-width:16ch; }
+.lead h1 em{ font-style:normal; color:var(--trace); }
+.lead .sub{ color:var(--soft); font-size:clamp(15px,1.8vw,19px); max-width:56ch; margin-top:22px; }
+
+/* Channels */
+.ch{ border-top:1px solid var(--line); }
+.ch__hd{ display:flex; align-items:center; gap:16px; padding:12px 0; flex-wrap:wrap; }
+.ch__id{ font-family:var(--m); font-size:11px; letter-spacing:.14em; color:var(--trace); }
+.ch__nm{ font-family:var(--m); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+.ch__rd{ margin-left:auto; font-family:var(--m); font-size:10.5px; color:var(--faint); }
+.ch__in{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(24px,4vw,56px); padding:16px 0 56px; align-items:center; }
+@media(max-width:880px){ .ch__in{ grid-template-columns:1fr; } }
+.ch h2{ font-size:clamp(23px,3.2vw,38px); }
+.ch .body{ color:var(--soft); margin-top:15px; max-width:46ch; }
+.ch .go{ display:inline-block; margin-top:20px; font-family:var(--m); font-size:11px;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--trace);
+  border-bottom:1px solid var(--trace); padding-bottom:3px; }
+.ch__fig img, .ch__fig .ph{ width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); }
+.ch__cap{ font-family:var(--m); font-size:9.5px; letter-spacing:.08em; color:var(--faint); margin-top:9px; }
+
+.end{ border-top:1px solid var(--line); padding:62px 0 76px; }
+.end h2{ font-size:clamp(24px,3.6vw,40px); }
+.end p{ color:var(--soft); margin-top:14px; max-width:46ch; }
+.btn{ display:inline-flex; align-items:center; padding:13px 26px; margin-top:24px; margin-right:12px;
+  font-family:var(--m); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  border:1px solid var(--trace); color:var(--trace); transition:.2s var(--e); }
+.btn:hover{ background:var(--trace); color:#04110d; }
+.btn--q{ border-color:var(--line); color:var(--soft); }
+.btn--q:hover{ background:transparent; border-color:var(--ink); color:var(--ink); }
+
+.foot{ border-top:1px solid var(--line); padding:22px 0 40px; font-family:var(--m);
+  font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+.foot .in{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.foot a{ color:var(--faint); margin-left:18px; }
+
+.ph{ background:#0c141a; display:grid; place-items:center; aspect-ratio:4/3; border:1px solid var(--line);
+  font-family:var(--m); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:#3e525b; }
+.ph::after{ content:attr(data-label); }
+
+.rv{ opacity:0; transform:translateY(20px); transition:opacity .8s var(--e), transform .8s var(--e); }
+.rv.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap nav__in">
+  <a class="nav__n" href="index.html">H.TURAANI</a>
+  <ul>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="judo.html">Judo</a></li>
+    <li><a href="abroad.html">Abroad</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></header>
+
+<main>
+
+<section class="scope"><div class="wrap">
+  <div class="scope__screen">
+    <div class="scope__hd m">
+      <span>CH1 · SMALL-BORE CONNECTION · LIVE</span>
+      <span class="on">● ACQUIRING</span>
+    </div>
+    <canvas id="wave"></canvas>
+    <div class="scope__ft">
+      <div><div class="k">Fellowships</div><div class="v">2×</div></div>
+      <div><div class="k">Championships</div><div class="v">7</div></div>
+      <div><div class="k">State titles</div><div class="v">3×</div></div>
+      <div><div class="k">Collegiate</div><div class="v">3rd</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="lead"><div class="wrap">
+  <p class="m" style="color:var(--faint)">Mechanical engineer · Vibration &amp; asset integrity</p>
+  <h1 style="margin-top:18px">Everything that fails <em>tells you first.</em></h1>
+  <p class="sub">My job is reading that signal on live refinery piping. Before that: two Department of Defense fellowships. Alongside it: the judo club I built from an empty room at the University of Michigan.</p>
+</div></section>
+
+<section class="ch"><div class="wrap">
+  <div class="ch__hd"><span class="ch__id">CH 01</span><span class="ch__nm">Engineering</span><span class="ch__rd">AMP 0.82 · f 147 Hz</span></div>
+  <div class="ch__in rv">
+    <div>
+      <h2>Keeping heavy industry standing up.</h2>
+      <p class="body">Twice selected for a Department of Defense fellowship — once on rebuilding a runway in under eight hours, once on radiation shielding for the Navy. Today I clamp accelerometers onto live piping and find the lines about to crack.</p>
+      <a class="go" href="engineering.html">All engineering work →</a>
+    </div>
+    <div class="ch__fig">
+      <img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)">
+      <p class="ch__cap">REC 01 — Northern Agility 22-1, highway as runway</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="ch"><div class="wrap">
+  <div class="ch__hd"><span class="ch__id">CH 02</span><span class="ch__nm">The club</span><span class="ch__rd">AMP 1.00 · f 004 Hz</span></div>
+  <div class="ch__in rv">
+    <div>
+      <h2>A club from an empty room.</h2>
+      <p class="body">No judo at Michigan, so I built it. Found the first members, imported the mats from China, and coached. Seven team championships later I'm still on the mat with them every week, unpaid. Three state titles of my own along the way.</p>
+      <a class="go" href="judo.html">The full judo story →</a>
+    </div>
+    <div class="ch__fig">
+      <img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)">
+      <p class="ch__cap">REC 02 — NCJA championships, Texas A&amp;M</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="ch"><div class="wrap">
+  <div class="ch__hd"><span class="ch__id">CH 03</span><span class="ch__nm">Abroad</span><span class="ch__rd">AMP 0.64 · f 003 Hz</span></div>
+  <div class="ch__in rv">
+    <div>
+      <h2>A dojo in every country.</h2>
+      <p class="body">Three months each in Germany, Spain and Japan — studying, and finding a mat in all three. Plus one country I have never visited: the club's tatami came from a Chinese manufacturer I negotiated with from a dorm room in Ann Arbor.</p>
+      <a class="go" href="abroad.html">Where I've worked →</a>
+    </div>
+    <div class="ch__fig">
+      <img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)">
+      <p class="ch__cap">REC 03 — 64 m² of tatami, cleared through port</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="end" id="contact"><div class="wrap rv">
+  <p class="m" style="color:var(--faint)">Contact</p>
+  <h2 style="margin-top:14px">Open to engineering roles.</h2>
+  <p>Also coaching conversations, and anyone trying to start a club of their own.</p>
+  <div>
+    <a class="btn" href="mailto:hazemturaani@gmail.com">Email me</a>
+    <a class="btn btn--q" href="cv.pdf" download>Download CV</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap in">
+  <span>© 2026 Hazem Turaani</span>
+  <span><a href="engineering.html">Engineering</a><a href="judo.html">Judo</a><a href="abroad.html">Abroad</a></span>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* Live trace. Amplitude eases down as you scroll away — the signal settling. */
+(function(){
+  const c=document.getElementById('wave'), x=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w,h,t=0;
+  function size(){ const r=c.getBoundingClientRect(); const d=Math.min(devicePixelRatio||1,2);
+    c.width=r.width*d; c.height=r.height*d; x.setTransform(d,0,0,d,0,0); w=r.width; h=r.height; }
+  size(); addEventListener('resize',size);
+  function draw(){
+    x.clearRect(0,0,w,h);
+    const fade=Math.max(0,1-scrollY/700);
+    const amp=(h*0.3)*(0.35+0.65*fade);
+    x.lineWidth=1.6; x.strokeStyle='#39e6c3'; x.shadowColor='#39e6c3'; x.shadowBlur=7;
+    x.beginPath();
+    for(let i=0;i<=w;i++){
+      const p=i/w*Math.PI*2;
+      const y=h/2
+        + Math.sin(p*3+t)*amp*0.55
+        + Math.sin(p*7.3+t*1.7)*amp*0.26
+        + Math.sin(p*17+t*2.6)*amp*0.1
+        + (Math.random()-0.5)*amp*0.05;
+      i?x.lineTo(i,y):x.moveTo(i,y);
+    }
+    x.stroke(); x.shadowBlur=0;
+    if(!reduce){ t+=0.028; requestAnimationFrame(draw); }
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

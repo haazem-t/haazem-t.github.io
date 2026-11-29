@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 15 — Poster</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Archivo+Narrow:wght@500;700&display=swap">
+<script>
+function phFallback(i){var d=document.createElement('div');d.className='ph';d.setAttribute('data-label',i.getAttribute('data-label')||'Photo');i.replaceWith(d);}
+</script>
+<style>
+*,*::before,*::after{ box-sizing:border-box; }
+:root{
+  --paper:#f2f0eb; --ink:#0d0d0d; --hot:#ff3b1f; --soft:#5a5a56; --faint:#95948d;
+  --a:"Archivo",Helvetica,sans-serif; --n:"Archivo Narrow",Helvetica,sans-serif;
+  --e:cubic-bezier(.32,.72,0,1);
+}
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--a);
+  font-size:16px; line-height:1.55; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+p{ margin:0; }
+h1,h2{ margin:0; font-weight:900; letter-spacing:-.045em; line-height:.84; text-transform:uppercase; }
+.wrap{ max-width:1320px; margin-inline:auto; padding-inline:clamp(16px,3vw,40px); }
+.tag{ font-family:var(--n); font-size:12px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; }
+
+/* Masthead: type at poster scale, bleeding to the edges */
+.top{ position:fixed; inset:0 0 auto 0; z-index:60; mix-blend-mode:difference; color:#fff;
+  display:flex; justify-content:space-between; padding:16px clamp(16px,3vw,40px); pointer-events:none; }
+.top a{ pointer-events:auto; }
+.top .tag{ font-size:11px; }
+.top nav a{ margin-left:20px; }
+@media(max-width:700px){ .top nav a{ margin-left:11px; } .top .tag{ font-size:9px; letter-spacing:.12em; } }
+
+.hero{ padding:106px 0 0; }
+.hero h1{ font-size:clamp(58px,16.5vw,230px); }
+.hero h1 .hot{ color:var(--hot); }
+.hero .rule{ height:9px; background:var(--ink); margin:18px 0 0; }
+.hero .meta{ display:grid; grid-template-columns:repeat(4,1fr); border-bottom:2px solid var(--ink); }
+.hero .meta div{ padding:14px 14px 18px 0; }
+.hero .meta .k{ font-family:var(--n); font-size:10px; font-weight:700; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--hot); }
+.hero .meta .v{ font-family:var(--n); font-size:14px; font-weight:500; margin-top:6px; }
+@media(max-width:760px){ .hero .meta{ grid-template-columns:repeat(2,1fr); } }
+
+/* Statement band */
+.say{ padding:clamp(54px,8vw,110px) 0; }
+.say p{ font-size:clamp(26px,5.4vw,70px); font-weight:700; letter-spacing:-.04em;
+  line-height:.98; text-transform:uppercase; max-width:17ch; }
+.say p em{ font-style:normal; color:var(--hot); }
+
+/* Numbered slabs — the numeral is the artwork */
+.slab{ position:relative; border-top:2px solid var(--ink); padding:clamp(30px,4vw,56px) 0 clamp(40px,6vw,86px); overflow:hidden; }
+.slab__n{ position:absolute; right:-.06em; top:-.14em; font-size:clamp(150px,30vw,420px);
+  font-weight:900; line-height:.72; color:var(--ink); opacity:.07; pointer-events:none; user-select:none; }
+.slab__in{ position:relative; display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(22px,4vw,60px); align-items:start; }
+@media(max-width:880px){ .slab__in{ grid-template-columns:1fr; } }
+.slab h2{ font-size:clamp(30px,6.4vw,78px); max-width:13ch; margin-top:14px; }
+.slab .body{ font-family:var(--n); font-size:clamp(15px,1.6vw,18px); color:var(--soft);
+  max-width:44ch; margin-top:20px; line-height:1.6; }
+.slab .go{ display:inline-block; margin-top:26px; font-family:var(--n); font-size:12px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; background:var(--ink); color:var(--paper); padding:12px 22px; }
+.slab .go:hover{ background:var(--hot); }
+.slab__fig img, .slab__fig .ph{ width:100%; aspect-ratio:1/1; object-fit:cover;
+  filter:grayscale(1) contrast(1.12); transition:filter .45s var(--e); }
+.slab__fig:hover img{ filter:none; }
+.slab__cap{ font-family:var(--n); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); margin-top:10px; }
+
+/* Numbers, poster-size */
+.count{ border-top:2px solid var(--ink); border-bottom:9px solid var(--ink);
+  display:grid; grid-template-columns:repeat(4,1fr); }
+.count div{ padding:clamp(22px,3vw,40px) 16px clamp(28px,4vw,52px) 0; border-left:1px solid #d6d4cd; padding-left:18px; }
+.count div:first-child{ border-left:0; padding-left:0; }
+.count .n{ font-size:clamp(40px,7vw,104px); font-weight:900; letter-spacing:-.06em; line-height:.84; color:var(--hot); }
+.count .k{ font-family:var(--n); font-size:11px; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; margin-top:14px; }
+@media(max-width:760px){ .count{ grid-template-columns:repeat(2,1fr); } .count div:nth-child(odd){ border-left:0; padding-left:0; } }
+
+.end{ padding:clamp(54px,8vw,110px) 0; }
+.end h2{ font-size:clamp(34px,8vw,110px); }
+.end .body{ font-family:var(--n); color:var(--soft); max-width:42ch; margin-top:20px; font-size:17px; }
+.end .go{ display:inline-block; margin-top:28px; font-family:var(--n); font-size:13px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; background:var(--hot); color:#fff; padding:15px 28px; }
+
+.foot{ border-top:2px solid var(--ink); padding:18px 0 46px; font-family:var(--n);
+  font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); }
+.foot .in{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.foot a{ margin-left:20px; }
+
+.ph{ background:#ddd9d1; display:grid; place-items:center; aspect-ratio:1/1;
+  font-family:var(--n); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#a8a49b; }
+.ph::after{ content:attr(data-label); }
+
+.rv{ opacity:0; transform:translateY(26px); transition:opacity .8s var(--e), transform .8s var(--e); }
+.rv.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="tag" href="index.html">Turaani</a>
+  <nav class="tag">
+    <a href="engineering.html">Eng</a><a href="judo.html">Judo</a><a href="abroad.html">Abroad</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero"><div class="wrap">
+  <h1>Hazem<br>Tur<span class="hot">aa</span>ni</h1>
+  <div class="rule"></div>
+  <div class="meta">
+    <div><div class="k">Discipline</div><div class="v">Mechanical · Vibration</div></div>
+    <div><div class="k">Based</div><div class="v">Ann Arbor, Michigan</div></div>
+    <div><div class="k">Also</div><div class="v">Founding judo coach</div></div>
+    <div><div class="k">Status</div><div class="v">Open to roles</div></div>
+  </div>
+</div></section>
+
+<section class="say"><div class="wrap rv">
+  <p>Everything that fails <em>tells you first.</em></p>
+</div></section>
+
+<section class="slab">
+  <div class="slab__n">01</div>
+  <div class="wrap slab__in rv">
+    <div>
+      <p class="tag" style="color:var(--hot)">Engineering</p>
+      <h2>Keeping heavy industry standing up</h2>
+      <p class="body">Twice selected for a Department of Defense fellowship — once on rebuilding a runway in under eight hours, once on radiation shielding for the Navy. Today I clamp accelerometers onto live refinery piping and find the lines about to crack.</p>
+      <a class="go" href="engineering.html">All engineering work</a>
+    </div>
+    <div class="slab__fig">
+      <img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)">
+      <p class="slab__cap">Northern Agility 22-1</p>
+    </div>
+  </div>
+</section>
+
+<section class="slab">
+  <div class="slab__n">02</div>
+  <div class="wrap slab__in rv">
+    <div>
+      <p class="tag" style="color:var(--hot)">The club</p>
+      <h2>A club from an empty room</h2>
+      <p class="body">No judo at Michigan, so I built it. Found the first members, imported the mats from China, and coached. Seven team championships later I'm still on the mat with them every week, unpaid. Three state titles of my own.</p>
+      <a class="go" href="judo.html">The full judo story</a>
+    </div>
+    <div class="slab__fig">
+      <img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)">
+      <p class="slab__cap">NCJA Championships, Texas A&amp;M</p>
+    </div>
+  </div>
+</section>
+
+<section class="slab">
+  <div class="slab__n">03</div>
+  <div class="wrap slab__in rv">
+    <div>
+      <p class="tag" style="color:var(--hot)">Abroad</p>
+      <h2>A dojo in every country</h2>
+      <p class="body">Three months each in Germany, Spain and Japan — studying, and finding a mat in all three. Plus one country I have never visited: the club's tatami came from a Chinese manufacturer I negotiated with from a dorm room.</p>
+      <a class="go" href="abroad.html">Where I've worked</a>
+    </div>
+    <div class="slab__fig">
+      <img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)">
+      <p class="slab__cap">64 m² of tatami, cleared through port</p>
+    </div>
+  </div>
+</section>
+
+<section class="count"><div class="wrap" style="display:contents">
+  <div><div class="n">2×</div><div class="k">DoD X-Force fellow</div></div>
+  <div><div class="n">7</div><div class="k">Championships</div></div>
+  <div><div class="n">3×</div><div class="k">State champion</div></div>
+  <div><div class="n">3rd</div><div class="k">Collegiate nationals</div></div>
+</div></section>
+
+<section class="end" id="contact"><div class="wrap rv">
+  <p class="tag" style="color:var(--hot)">Contact</p>
+  <h2 style="margin-top:12px">Let's talk</h2>
+  <p class="body">Open to engineering roles, coaching conversations, and anyone trying to start a club of their own.</p>
+  <a class="go" href="mailto:hazemturaani@gmail.com">hazemturaani@gmail.com</a>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap in">
+  <span>© 2026 Hazem Turaani</span>
+  <span><a href="engineering.html">Engineering</a><a href="judo.html">Judo</a><a href="abroad.html">Abroad</a></span>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

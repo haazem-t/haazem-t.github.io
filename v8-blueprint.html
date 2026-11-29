@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 8 — Blueprint</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<script>
+function phFallback(i){var d=document.createElement('div');d.className='ph';d.setAttribute('data-label',i.getAttribute('data-label')||'Photo');i.replaceWith(d);}
+</script>
+<style>
+*,*::before,*::after{ box-sizing:border-box; }
+:root{
+  --paper:#f4f7f9; --grid:#d7e3ec; --gridb:#c3d5e2;
+  --ink:#11303f; --soft:#4a6878; --faint:#7f99a8;
+  --cyan:#0b7fa8; --hot:#c2410c; --line:#9fb9c8;
+  --s:"IBM Plex Sans",system-ui,sans-serif; --m:"IBM Plex Mono",monospace;
+  --e:cubic-bezier(.32,.72,0,1);
+}
+html{ scroll-behavior:smooth; scroll-padding-top:70px; }
+body{ margin:0; color:var(--ink); font-family:var(--s); font-size:15.5px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--gridb) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gridb) 1px, transparent 1px);
+  background-size:20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--cyan); text-decoration:none; }
+h1,h2,h3{ margin:0; font-weight:600; letter-spacing:-.02em; line-height:1.08; }
+p{ margin:0; }
+.wrap{ max-width:1160px; margin-inline:auto; padding-inline:24px; }
+.mono{ font-family:var(--m); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--cyan); }
+
+.nav{ position:fixed; inset:0 0 auto 0; height:54px; z-index:90;
+  background:rgba(244,247,249,.93); backdrop-filter:blur(8px); border-bottom:1.5px solid var(--line); }
+.nav__in{ height:100%; display:flex; align-items:center; justify-content:space-between; }
+.nav__n{ font-family:var(--m); font-weight:600; font-size:13px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink); }
+.nav ul{ display:flex; gap:22px; list-style:none; margin:0; padding:0; }
+.nav ul a{ font-family:var(--m); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--soft); }
+.nav ul a:hover{ color:var(--hot); }
+@media(max-width:720px){ .nav ul{ gap:12px; } .nav ul a{ font-size:9px; letter-spacing:.05em; } }
+
+/* The drawing sheet */
+.sheet{ border:1.5px solid var(--line); background:rgba(255,255,255,.55); margin:84px 0 0; }
+.sheet__hd{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  padding:12px 20px; border-bottom:1.5px solid var(--line); font-family:var(--m);
+  font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); }
+.sheet__body{ padding:clamp(34px,5vw,64px) clamp(22px,4vw,54px); }
+
+.title h1{ font-size:clamp(32px,6vw,68px); max-width:16ch; }
+.title .sub{ color:var(--soft); font-size:clamp(15px,1.8vw,18px); max-width:54ch; margin-top:20px; }
+
+/* Title block — bottom-right of a real drawing */
+.tblock{ border-top:1.5px solid var(--line); display:grid; grid-template-columns:repeat(4,1fr); }
+.tblock div{ padding:13px 16px; border-left:1px solid var(--line); font-family:var(--m); font-size:10.5px; }
+.tblock div:first-child{ border-left:0; }
+.tblock .k{ color:var(--faint); letter-spacing:.1em; text-transform:uppercase; }
+.tblock .v{ color:var(--ink); margin-top:5px; font-size:12px; }
+@media(max-width:760px){ .tblock{ grid-template-columns:repeat(2,1fr); } .tblock div:nth-child(3){ border-left:0; } .tblock div:nth-child(n+3){ border-top:1px solid var(--line); } }
+
+/* Dimension-bracketed sections */
+.item{ margin-top:34px; border:1.5px solid var(--line); background:rgba(255,255,255,.62); }
+.item__hd{ display:flex; align-items:center; gap:14px; padding:10px 18px; border-bottom:1px dashed var(--line); }
+.item__ref{ font-family:var(--m); font-size:11px; font-weight:600; letter-spacing:.1em; color:var(--hot); }
+.item__nm{ font-family:var(--m); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+.item__in{ display:grid; grid-template-columns:1.1fr .9fr; }
+@media(max-width:860px){ .item__in{ grid-template-columns:1fr; } }
+.item__tx{ padding:clamp(24px,3vw,40px); }
+.item__tx h2{ font-size:clamp(21px,2.8vw,32px); }
+.item__tx .body{ color:var(--soft); margin-top:14px; max-width:46ch; }
+.item__go{ display:inline-flex; align-items:center; gap:8px; margin-top:20px; font-family:var(--m);
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--hot);
+  border-bottom:1px solid var(--hot); padding-bottom:3px; }
+.item__fg{ border-left:1px dashed var(--line); padding:18px; display:flex; flex-direction:column; }
+@media(max-width:860px){ .item__fg{ border-left:0; border-top:1px dashed var(--line); } }
+.item__fg img, .item__fg .ph{ width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); }
+.item__cap{ font-family:var(--m); font-size:10px; letter-spacing:.07em; color:var(--faint); margin-top:10px; }
+
+/* Measured data */
+.meas{ margin-top:34px; border:1.5px solid var(--line); background:rgba(255,255,255,.62); }
+.meas__hd{ padding:10px 18px; border-bottom:1px dashed var(--line); font-family:var(--m);
+  font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+.meas__g{ display:grid; grid-template-columns:repeat(4,1fr); }
+.meas__g > div{ padding:24px 18px 28px; border-left:1px dashed var(--line); }
+.meas__g > div:first-child{ border-left:0; }
+.meas .n{ font-size:clamp(26px,3.6vw,44px); font-weight:700; letter-spacing:-.04em; color:var(--cyan); line-height:1; }
+.meas .l{ font-family:var(--m); font-size:9.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--faint); margin-top:11px; }
+@media(max-width:760px){ .meas__g{ grid-template-columns:repeat(2,1fr); } .meas__g > div:nth-child(odd){ border-left:0; } .meas__g > div:nth-child(n+3){ border-top:1px dashed var(--line); } }
+
+.foot{ padding:26px 0 46px; font-family:var(--m); font-size:10px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--faint); }
+.foot .in{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.foot a{ color:var(--faint); margin-left:18px; }
+
+.ph{ background:#e4edf3; display:grid; place-items:center; aspect-ratio:4/3; border:1px solid var(--line);
+  font-family:var(--m); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:#9db4c2; }
+.ph::after{ content:attr(data-label); }
+
+.rv{ opacity:0; transform:translateY(18px); transition:opacity .7s var(--e), transform .7s var(--e); }
+.rv.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap nav__in">
+  <a class="nav__n" href="index.html">H. Turaani</a>
+  <ul>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="judo.html">Judo</a></li>
+    <li><a href="abroad.html">Abroad</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></header>
+
+<main class="wrap">
+
+<section class="sheet">
+  <div class="sheet__hd">
+    <span>Drawing no. HT-001 · Rev. C</span>
+    <span>Scale 1:1 · Sheet 1 of 1</span>
+  </div>
+
+  <div class="sheet__body title">
+    <p class="mono">Mechanical engineer · Asset integrity</p>
+    <h1 style="margin-top:16px">I find what's about to fail, and fix it first.</h1>
+    <p class="sub">Vibration analysis on live refinery piping. Two Department of Defense fellowships. And the judo club I built from an empty room at the University of Michigan.</p>
+  </div>
+
+  <div class="tblock">
+    <div><div class="k">Drawn by</div><div class="v">Hazem Turaani</div></div>
+    <div><div class="k">Location</div><div class="v">Ann Arbor, MI</div></div>
+    <div><div class="k">Discipline</div><div class="v">Mech · Vibration</div></div>
+    <div><div class="k">Status</div><div class="v">Open to roles</div></div>
+  </div>
+</section>
+
+<section class="item rv">
+  <div class="item__hd"><span class="item__ref">DET. 01</span><span class="item__nm">Engineering</span></div>
+  <div class="item__in">
+    <div class="item__tx">
+      <h2>Keeping heavy industry standing up.</h2>
+      <p class="body">Twice selected for a Department of Defense fellowship — once on rebuilding a runway in under eight hours, once on radiation shielding for the Navy. Today I clamp accelerometers onto live refinery piping and find the lines about to crack.</p>
+      <a class="item__go" href="engineering.html">All engineering work →</a>
+    </div>
+    <div class="item__fg">
+      <img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)">
+      <p class="item__cap">Fig. 1 — Northern Agility 22-1, highway as runway</p>
+    </div>
+  </div>
+</section>
+
+<section class="item rv">
+  <div class="item__hd"><span class="item__ref">DET. 02</span><span class="item__nm">The club</span></div>
+  <div class="item__in">
+    <div class="item__tx">
+      <h2>A club from an empty room.</h2>
+      <p class="body">No judo at Michigan, so I built it. Found the first members, imported the mats from China, and coached. Seven team championships later I'm still on the mat with them every week, unpaid. Three state titles of my own along the way.</p>
+      <a class="item__go" href="judo.html">The full judo story →</a>
+    </div>
+    <div class="item__fg">
+      <img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)">
+      <p class="item__cap">Fig. 2 — NCJA championships, Texas A&amp;M</p>
+    </div>
+  </div>
+</section>
+
+<section class="item rv">
+  <div class="item__hd"><span class="item__ref">DET. 03</span><span class="item__nm">Abroad</span></div>
+  <div class="item__in">
+    <div class="item__tx">
+      <h2>A dojo in every country.</h2>
+      <p class="body">Three months each in Germany, Spain and Japan — studying, and finding a mat in all three. Plus one country I have never visited: the club's tatami came from a Chinese manufacturer I negotiated with from a dorm room in Ann Arbor.</p>
+      <a class="item__go" href="abroad.html">Where I've worked →</a>
+    </div>
+    <div class="item__fg">
+      <img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)">
+      <p class="item__cap">Fig. 3 — 64 m² of tatami, cleared through port</p>
+    </div>
+  </div>
+</section>
+
+<section class="meas rv">
+  <div class="meas__hd">Measured values</div>
+  <div class="meas__g">
+    <div><div class="n">2×</div><div class="l">DoD X-Force fellow</div></div>
+    <div><div class="n">7</div><div class="l">Championships</div></div>
+    <div><div class="n">3×</div><div class="l">State champion</div></div>
+    <div><div class="n">3rd</div><div class="l">Collegiate nationals</div></div>
+  </div>
+</section>
+
+<section class="item rv" id="contact">
+  <div class="item__hd"><span class="item__ref">NOTE</span><span class="item__nm">Contact</span></div>
+  <div class="item__tx">
+    <h2>Get in touch.</h2>
+    <p class="body">Open to engineering roles, coaching conversations, and anyone trying to start a club of their own.</p>
+    <a class="item__go" href="mailto:hazemturaani@gmail.com">hazemturaani@gmail.com →</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap in">
+  <span>© 2026 Hazem Turaani</span>
+  <span><a href="engineering.html">Engineering</a><a href="judo.html">Judo</a><a href="abroad.html">Abroad</a></span>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 6 — Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<script>
+function phFallback(img){var d=document.createElement('div');d.className='ph';d.setAttribute('data-label',img.getAttribute('data-label')||'Photo');img.replaceWith(d);}
+</script>
+<style>
+*,*::before,*::after{ box-sizing:border-box; }
+:root{
+  --bg:#0a0a0c; --bg2:#121215; --line:#26262c;
+  --ink:#f2f2f4; --soft:#a1a1ab; --faint:#6b6b76;
+  --hot:#e8552d;
+  --d:"Oswald",Impact,sans-serif; --f:"Inter",sans-serif;
+  --e:cubic-bezier(.32,.72,0,1);
+}
+html{ scroll-behavior:smooth; scroll-padding-top:70px; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--f); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+p{ margin:0; }
+.wrap{ max-width:1240px; margin-inline:auto; padding-inline:24px; }
+.dsp{ font-family:var(--d); font-weight:700; text-transform:uppercase; letter-spacing:.005em; line-height:.96; margin:0; }
+.tag{ font-family:var(--f); font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--hot); }
+
+.nav{ position:fixed; inset:0 0 auto 0; height:62px; z-index:90;
+  background:linear-gradient(rgba(10,10,12,.92), rgba(10,10,12,0)); }
+.nav__in{ height:62px; display:flex; align-items:center; justify-content:space-between; }
+.nav__name{ font-family:var(--d); font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:17px; }
+.nav ul{ display:flex; gap:26px; list-style:none; margin:0; padding:0; }
+.nav ul a{ font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); }
+.nav ul a:hover{ color:var(--hot); }
+@media(max-width:720px){ .nav ul{ gap:13px; } .nav ul a{ font-size:9.5px; letter-spacing:.1em; } }
+
+/* Full-bleed cinematic hero */
+.hero{ position:relative; min-height:94svh; display:flex; align-items:flex-end; overflow:hidden; }
+.hero__bg{ position:absolute; inset:0; }
+.hero__bg img, .hero__bg .ph{ width:100%; height:100%; object-fit:cover; }
+.hero__veil{ position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(10,10,12,.96) 4%, rgba(10,10,12,.55) 42%, rgba(10,10,12,.35) 100%); }
+.hero__in{ position:relative; padding-bottom:clamp(52px,7vw,96px); }
+.hero h1{ font-size:clamp(46px,10.5vw,132px); max-width:13ch; }
+.hero h1 span{ color:var(--hot); }
+.hero .sub{ color:var(--soft); font-size:clamp(15px,1.8vw,19px); max-width:52ch; margin-top:22px; }
+.row{ display:flex; gap:13px; flex-wrap:wrap; margin-top:30px; }
+.btn{ display:inline-flex; align-items:center; padding:14px 30px; font-family:var(--f);
+  font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  border:1px solid transparent; transition:.22s var(--e); }
+.btn--a{ background:var(--hot); color:#fff; }
+.btn--a:hover{ background:#ff6a42; }
+.btn--b{ border-color:#454551; color:var(--ink); }
+.btn--b:hover{ border-color:var(--ink); }
+
+/* Title cards — the publisher move */
+.sec{ padding:clamp(60px,8vw,104px) 0; }
+.sec h2{ font-size:clamp(28px,4.6vw,56px); margin-bottom:34px; }
+.titles{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media(max-width:900px){ .titles{ grid-template-columns:1fr; } }
+.title{ position:relative; display:block; aspect-ratio:3/4; overflow:hidden; background:#17171c; }
+.title img, .title .ph{ width:100%; height:100%; object-fit:cover; transition:transform .8s var(--e); }
+.title:hover img{ transform:scale(1.07); }
+.title__veil{ position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(8,8,10,.95) 2%, rgba(8,8,10,.45) 45%, rgba(8,8,10,0) 72%); }
+.title__b{ position:absolute; inset:auto 0 0 0; padding:clamp(22px,2.3vw,32px); }
+.title__n{ display:block; font-family:var(--d); font-size:13px; letter-spacing:.2em; color:var(--hot); margin-bottom:10px; }
+.title__h{ display:block; font-family:var(--d); font-weight:700; text-transform:uppercase;
+  font-size:clamp(22px,2.4vw,31px); line-height:1; }
+.title__d{ display:block; font-size:13.5px; color:#b6b6c0; margin-top:11px; line-height:1.5; }
+.title__go{ display:block; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--hot); margin-top:15px; opacity:0; transform:translateY(6px); transition:.3s var(--e); }
+.title:hover .title__go{ opacity:1; transform:none; }
+
+/* Stat slab */
+.slab{ background:var(--bg2); border-block:1px solid var(--line); padding:clamp(48px,6vw,78px) 0; }
+.slab .grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
+.slab .n{ font-family:var(--d); font-size:clamp(32px,4.6vw,54px); color:var(--hot); line-height:1; }
+.slab .l{ font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--faint); margin-top:11px; }
+@media(max-width:700px){ .slab .grid{ grid-template-columns:repeat(2,1fr); row-gap:32px; } }
+
+.foot{ padding:34px 0; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+.foot .in{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+.foot a{ margin-left:20px; }
+
+.ph{ background:#17171c; display:grid; place-items:center;
+  font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#4b4b56; }
+.ph::after{ content:attr(data-label); }
+
+.rv{ opacity:0; transform:translateY(24px); transition:opacity .8s var(--e), transform .8s var(--e); }
+.rv.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap nav__in">
+  <a class="nav__name" href="index.html">Hazem Turaani</a>
+  <ul>
+    <li><a href="engineering.html">Engineering</a></li>
+    <li><a href="judo.html">Judo</a></li>
+    <li><a href="abroad.html">Abroad</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></header>
+
+<main>
+
+<section class="hero">
+  <div class="hero__bg"><img src="xforce.jpeg" alt="" data-label="Hero image" onerror="phFallback(this)"></div>
+  <div class="hero__veil"></div>
+  <div class="wrap hero__in">
+    <p class="tag">Mechanical engineer · Ann Arbor</p>
+    <h1 class="dsp" style="margin-top:16px">I go and <span>do</span> the thing.</h1>
+    <p class="sub">Vibration analysis on live refinery piping. Two Department of Defense fellowships. A judo club built from an empty room, and a mat found in three countries.</p>
+    <div class="row">
+      <a class="btn btn--a" href="engineering.html">The work</a>
+      <a class="btn btn--b" href="#contact">Contact</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="tag rv">Three things I've done</p>
+    <h2 class="dsp rv" style="margin-top:14px">Built. Measured. Travelled.</h2>
+    <div class="titles rv">
+
+      <a class="title" href="engineering.html">
+        <img src="xforce.jpeg" alt="" data-label="X-Force" onerror="phFallback(this)">
+        <span class="title__veil"></span>
+        <span class="title__b">
+          <span class="title__n">01</span>
+          <span class="title__h">Engineering</span>
+          <span class="title__d">A runway rebuilt in eight hours for the Air Force. Radiation shielding for the Navy. Sensors on live refinery piping.</span>
+          <span class="title__go">Enter →</span>
+        </span>
+      </a>
+
+      <a class="title" href="judo.html">
+        <img src="judo-main.jpeg" alt="" data-label="Judo" onerror="phFallback(this)">
+        <span class="title__veil"></span>
+        <span class="title__b">
+          <span class="title__n">02</span>
+          <span class="title__h">The club</span>
+          <span class="title__d">Found the members, imported the mats, coached it to seven championships. Three state titles of my own.</span>
+          <span class="title__go">Enter →</span>
+        </span>
+      </a>
+
+      <a class="title" href="abroad.html">
+        <img src="mats.jpeg" alt="" data-label="Abroad" onerror="phFallback(this)">
+        <span class="title__veil"></span>
+        <span class="title__b">
+          <span class="title__n">03</span>
+          <span class="title__h">Abroad</span>
+          <span class="title__d">Germany, Spain, Japan — three months each, a dojo in all of them. And one country I never visited.</span>
+          <span class="title__go">Enter →</span>
+        </span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="slab">
+  <div class="wrap"><div class="grid rv">
+    <div><div class="n">2×</div><div class="l">DoD X-Force fellow</div></div>
+    <div><div class="n">7</div><div class="l">Championships</div></div>
+    <div><div class="n">3×</div><div class="l">State champion</div></div>
+    <div><div class="n">3rd</div><div class="l">Collegiate nationals</div></div>
+  </div></div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap rv">
+    <p class="tag">Contact</p>
+    <h2 class="dsp" style="margin-top:14px">Let's talk.</h2>
+    <p class="sub" style="color:var(--soft);max-width:48ch">Open to engineering roles, coaching conversations, and anyone trying to start a club of their own.</p>
+    <div class="row">
+      <a class="btn btn--a" href="mailto:hazemturaani@gmail.com">Email me</a>
+      <a class="btn btn--b" href="cv.pdf" download>Download CV</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap in">
+  <span>© 2026 Hazem Turaani</span>
+  <span><a href="engineering.html">Engineering</a><a href="judo.html">Judo</a><a href="abroad.html">Abroad</a></span>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
