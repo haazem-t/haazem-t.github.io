@@ -60,7 +60,7 @@ h1,h2,h3,h4{ margin:0; font-family:var(--a); font-weight:900; letter-spacing:-.0
   line-height:.94; text-transform:uppercase; }
 em{ font-style:normal; }
 
-.wrap{ max-width:1240px; margin-inline:auto; padding-inline:clamp(18px,3.4vw,44px); }
+.wrap{ width:100%; max-width:1560px; margin-inline:auto; padding-inline:clamp(18px,4vw,64px); }
 .tag,.eyebrow{ font-family:var(--s); font-size:11px; font-weight:600; letter-spacing:.2em;
   text-transform:uppercase; color:var(--accent); display:block; margin-bottom:0; }
 .accent{ color:var(--accent); }
@@ -109,7 +109,7 @@ em{ font-style:normal; }
 @media(max-width:900px){
   .nav__toggle{ display:block; }
   .nav__links{ position:fixed; top:58px; left:0; right:0; flex-direction:column; gap:0;
-    padding:6px clamp(18px,3.4vw,44px) 20px;
+    padding:6px clamp(18px,4vw,64px) 20px;
     background:color-mix(in srgb, var(--paper) 97%, transparent);
     backdrop-filter:blur(14px); border-bottom:1px solid var(--hair);
     transform:translateY(-8px); opacity:0; pointer-events:none;
@@ -122,7 +122,8 @@ em{ font-style:normal; }
 
 /* ── 4. HERO + WAVEFORM ────────────────────────────────────────────── */
 .hero{ padding:112px 0 0; min-height:auto; display:block; text-align:left; background:var(--paper); }
-.hero h1,.hero .display{ max-width:14ch; margin-inline:0; }
+.hero h1,.hero .display{ font-size:clamp(40px,8.6vw,140px); letter-spacing:-.045em;
+  max-width:14ch; margin-inline:0; }
 .hero h1 em{ color:var(--accent); }
 .hero .sub,.hero .lede{ max-width:52ch; margin:24px 0 0; }
 .hero__content,.hero__title{ text-align:left; }
@@ -286,7 +287,7 @@ canvas{ display:block; width:100%; height:190px; }
 /* ── 11. TESTIMONIALS ──────────────────────────────────────────────── */
 .quotes{ display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
   padding-bottom:18px; scrollbar-width:none;
-  margin-inline:calc(clamp(18px,3.4vw,44px) * -1); padding-inline:clamp(18px,3.4vw,44px); }
+  margin-inline:calc(clamp(18px,4vw,64px) * -1); padding-inline:clamp(18px,4vw,64px); }
 .quotes::-webkit-scrollbar{ display:none; }
 .quote{ flex:0 0 clamp(270px,30vw,350px); scroll-snap-align:start; background:var(--panel);
   border:1px solid var(--hair); border-radius:0; padding:28px;
