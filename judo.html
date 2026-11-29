@@ -15,10 +15,8 @@
 <link rel="stylesheet" href="style.css">
 
 <script>
-/* Match the light/dark choice made on the home page, before anything paints. */
-(function(){try{var t=localStorage.getItem('theme');
-  if(!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+/* The judo page is always dark — it ignores the site-wide light/dark choice. */
+document.documentElement.setAttribute('data-theme','dark');
 </script>
 
 
