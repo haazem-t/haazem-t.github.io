@@ -55,6 +55,7 @@ function phFallback(img){
       <li><a href="index.html#journey">Journey</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
+    <button class="tog" id="tog" aria-label="Switch between light and dark" title="Light / dark">◐</button>
   </div>
 </header>
 
@@ -342,5 +343,18 @@ document.querySelectorAll('#navLinks a').forEach(a =>
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
+
+<script>
+/* Light / dark toggle — the choice is shared with every other page. */
+(function(){
+  var b=document.getElementById("tog"); if(!b) return;
+  var r=document.documentElement;
+  b.addEventListener("click",function(){
+    var next = r.getAttribute("data-theme")==="dark" ? "light" : "dark";
+    r.setAttribute("data-theme",next);
+    try{ localStorage.setItem("theme",next); }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
