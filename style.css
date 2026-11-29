@@ -100,6 +100,14 @@ em{ font-style:normal; }
   background:transparent; border:1px solid var(--hair); border-radius:50%; color:var(--ink);
   font-size:13px; line-height:1; transition:.2s var(--e); }
 .tog:hover{ border-color:var(--accent); color:var(--accent); }
+/* The sub-pages (engineering, abroad) use the older nav markup: keep the
+   links hard right and the theme toggle just after them. */
+.nav__inner > .nav__links{ margin-left:auto; }
+.nav__inner > .tog{ order:3; }
+@media(max-width:900px){
+  .nav__inner > .tog{ order:2; margin-left:auto; }
+  .nav__inner > .nav__toggle{ order:3; }
+}
 .nav__toggle{ display:none; background:none; border:0; padding:8px; cursor:pointer; }
 .nav__toggle span{ display:block; width:18px; height:1.5px; background:var(--ink); margin:4px 0;
   transition:transform .3s var(--e), opacity .3s var(--e); }
