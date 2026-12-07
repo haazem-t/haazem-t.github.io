@@ -153,7 +153,8 @@ function phFallback(img){
   </div>
 
   <figure class="figure">
-    <img class="photo photo--16x9" src="eng-lammps.jpeg" alt="LAMMPS simulation of an aluminium lattice" data-ph="ph ph--16x9" data-label="LAMMPS simulation output or lab photo" onerror="phFallback(this)">
+    <video class="photo photo--16x9" src="eng-lammps.mp4" poster="eng-lammps.jpeg" autoplay muted loop playsinline preload="metadata"
+           aria-label="Molecular dynamics simulation: a displacement cascade spreading through the lattice"></video>
     <figcaption>A displacement cascade spreading through the lattice — 432,000 atoms, simulated in LAMMPS and analysed in OVITO.</figcaption>
   </figure>
 </article>
@@ -334,5 +335,12 @@ document.querySelectorAll('#navLinks a').forEach(a =>
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
+
+<script>
+/* Respect "reduce motion": freeze the simulation clip on its first frame. */
+(function(){ if(!matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("video[autoplay]").forEach(function(v){ v.removeAttribute("autoplay"); v.pause(); });
+})();
+</script>
 </body>
 </html>
