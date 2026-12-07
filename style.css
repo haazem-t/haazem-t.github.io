@@ -611,7 +611,10 @@ p{ margin:0; }
 /* captioned figure — for photos and diagrams */
 .figure{ margin:44px 0 0; }
 .figure figcaption{ margin-top:13px; font-size:13px; color:var(--ink-faint); line-height:1.55; }
-.figrow{ display:grid; gap:20px; grid-template-columns:repeat(2,1fr); margin-top:44px; }
+/* auto-fit, so a row that has only one of its two photos so far fills the
+   width instead of leaving a hole beside it. */
+.figrow{ display:grid; gap:20px; margin-top:44px;
+  grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .figrow .figure{ margin-top:0; }
 @media (max-width:760px){ .figrow{ grid-template-columns:1fr; } }
 
