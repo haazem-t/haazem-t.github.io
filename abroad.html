@@ -29,6 +29,48 @@ function phFallback(img){
 <!-- Scroll animation. Delete this line to switch all motion off. -->
 <script src="motion.js" defer></script>
 
+
+<style>
+/* ── Japan photo gallery ─────────────────────────────────────────── */
+.gal{ margin-top:48px; }
+.gal__stage{ position:relative; border-radius:var(--radius-lg); overflow:hidden; background:#16120f;
+  box-shadow:0 1px 2px rgba(20,17,15,.08), 0 24px 60px -24px rgba(20,17,15,.45); }
+.gal__track{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  list-style:none; margin:0; padding:0; scrollbar-width:none; outline:none; }
+.gal__track::-webkit-scrollbar{ display:none; }
+.gal__slide{ flex:0 0 100%; aspect-ratio:3/2; position:relative; overflow:hidden; scroll-snap-align:center; }
+.gal__blur{ position:absolute; inset:-60px; background-size:cover; background-position:center;
+  filter:blur(36px) saturate(1.1) brightness(.62); transform:scale(1.15); }
+.gal__slide::after{ content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 55%, rgba(10,8,6,.35) 100%); }
+.gal__slide img{ position:relative; z-index:1; width:100%; height:100%; object-fit:contain; display:block;
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,.35)); }
+.gal__btn{ position:absolute; z-index:2; top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.28); background:rgba(20,17,15,.28); color:#fff; cursor:pointer;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); display:grid; place-items:center; padding:0;
+  opacity:0; transition:opacity .35s var(--ease), background .25s; }
+.gal__btn svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.gal__btn:hover{ background:rgba(20,17,15,.5); }
+.gal__stage:hover .gal__btn, .gal__btn:focus-visible{ opacity:1; }
+.gal__stage:hover .gal__btn[disabled]{ opacity:.25; cursor:default; }
+.gal__btn--prev{ left:18px; } .gal__btn--next{ right:18px; }
+.gal__progress{ position:absolute; z-index:2; left:0; right:0; bottom:0; height:2px; background:rgba(255,255,255,.14); }
+.gal__progress span{ display:block; height:100%; width:0; background:var(--accent-lt); transition:width .5s var(--ease); }
+.gal__meta{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:16px; }
+.gal__cap{ font-family:var(--font-disp); font-style:italic; font-size:17px; color:var(--ink-soft); }
+.gal__count{ font-size:11px; letter-spacing:.18em; color:var(--ink-faint); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.gal__count b{ font-weight:600; color:var(--ink); }
+.gal__thumbs{ display:flex; gap:8px; margin-top:16px; overflow-x:auto; scrollbar-width:none; padding:2px; }
+.gal__thumbs::-webkit-scrollbar{ display:none; }
+.gal__thumb{ flex:0 0 64px; height:48px; padding:0; border:0; border-radius:5px; overflow:hidden; cursor:pointer;
+  background:#16120f; opacity:.45; outline:1px solid transparent; outline-offset:2px; transition:opacity .3s, outline-color .3s; }
+.gal__thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gal__thumb:hover{ opacity:.8; }
+.gal__thumb.is-on{ opacity:1; outline-color:var(--accent); }
+@media (hover:none){ .gal__btn{ display:none; } }
+@media (max-width:600px){ .gal__slide{ aspect-ratio:4/5; } .gal__cap{ font-size:15px; } }
+</style>
+
 </head>
 
 <body>
@@ -213,64 +255,78 @@ function phFallback(img){
     </p>
   </div>
 
-  <figure class="figure">
-    <img class="photo" src="abroad-japan.jpeg?v=2" alt="With some of the kids at Koyo Judo Club" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-    <figcaption hidden></figcaption>
-  </figure>
-
-  <div class="figrow">
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-dojo.jpeg?v=2" alt="Everyone at Koyo Judo Club" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption>Everyone at Koyo Judo Club.</figcaption>
-    </figure>
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-2.jpeg?v=2" alt="Koyo kids with a gi that has my name on it" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption>The Koyo kids with a gi that has my name on it.</figcaption>
-    </figure>
+  <!-- Japan photo gallery: swipe on a phone, arrows, thumbnails or keyboard on a computer.
+       To add a photo, copy one <li> block and one thumbnail button and change the file names. -->
+  <div class="gal" id="japanGallery">
+    <div class="gal__stage">
+      <ul class="gal__track" tabindex="0" aria-label="Japan photos">
+      <li class="gal__slide" data-cap="Everyone at Koyo Judo Club">
+        <div class="gal__blur" style="background-image:url('abroad-japan-dojo.jpeg?v=2')"></div>
+        <img src="abroad-japan-dojo.jpeg?v=2" alt="Everyone at Koyo Judo Club">
+      </li>
+      <li class="gal__slide" data-cap="The Koyo kids, with a gi that has my name on it">
+        <div class="gal__blur" style="background-image:url('abroad-japan-2.jpeg?v=2')"></div>
+        <img src="abroad-japan-2.jpeg?v=2" alt="Koyo kids with a gi that has my name on it">
+      </li>
+      <li class="gal__slide" data-cap="Koyo Judo Club">
+        <div class="gal__blur" style="background-image:url('abroad-japan.jpeg?v=2')"></div>
+        <img src="abroad-japan.jpeg?v=2" alt="With some of the kids at Koyo Judo Club" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="Koyo Judo Club">
+        <div class="gal__blur" style="background-image:url('abroad-japan-3.jpeg?v=2')"></div>
+        <img src="abroad-japan-3.jpeg?v=2" alt="After training at Koyo" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="Osaka">
+        <div class="gal__blur" style="background-image:url('abroad-japan-4.jpeg?v=2')"></div>
+        <img src="abroad-japan-4.jpeg?v=2" alt="Kids piling on me after training" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="Osaka">
+        <div class="gal__blur" style="background-image:url('abroad-japan-7.jpeg?v=2')"></div>
+        <img src="abroad-japan-7.jpeg?v=2" alt="Group photo after training in Osaka" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="Osaka">
+        <div class="gal__blur" style="background-image:url('abroad-japan-5.jpeg?v=2')"></div>
+        <img src="abroad-japan-5.jpeg?v=2" alt="With a black belt in Osaka" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="Japan, 2025">
+        <div class="gal__blur" style="background-image:url('abroad-japan-6.jpeg?v=2')"></div>
+        <img src="abroad-japan-6.jpeg?v=2" alt="After training in Japan" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="Festival night">
+        <div class="gal__blur" style="background-image:url('abroad-japan-8.jpeg?v=2')"></div>
+        <img src="abroad-japan-8.jpeg?v=2" alt="A festival night" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="Umeda, Osaka">
+        <div class="gal__blur" style="background-image:url('abroad-japan-9.jpeg?v=2')"></div>
+        <img src="abroad-japan-9.jpeg?v=2" alt="Out in Umeda, Osaka" loading="lazy">
+      </li>
+      <li class="gal__slide" data-cap="A night out">
+        <div class="gal__blur" style="background-image:url('abroad-japan-10.jpeg?v=2')"></div>
+        <img src="abroad-japan-10.jpeg?v=2" alt="A night out with friends" loading="lazy">
+      </li>
+      </ul>
+      <button class="gal__btn gal__btn--prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="gal__btn gal__btn--next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="gal__progress"><span></span></div>
+    </div>
+    <div class="gal__meta">
+      <span class="gal__cap"></span>
+      <span class="gal__count"><b>01</b> / 11</span>
+    </div>
+    <div class="gal__thumbs">
+      <button class="gal__thumb" type="button" aria-label="Photo 1"><img src="abroad-japan-dojo.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 2"><img src="abroad-japan-2.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 3"><img src="abroad-japan.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 4"><img src="abroad-japan-3.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 5"><img src="abroad-japan-4.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 6"><img src="abroad-japan-7.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 7"><img src="abroad-japan-5.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 8"><img src="abroad-japan-6.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 9"><img src="abroad-japan-8.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 10"><img src="abroad-japan-9.jpeg?v=2" alt="" loading="lazy"></button>
+      <button class="gal__thumb" type="button" aria-label="Photo 11"><img src="abroad-japan-10.jpeg?v=2" alt="" loading="lazy"></button>
+    </div>
   </div>
-
-  <div class="figrow">
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-3.jpeg?v=2" alt="After training at Koyo" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption hidden></figcaption>
-    </figure>
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-4.jpeg?v=2" alt="Kids piling on me after training" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption hidden></figcaption>
-    </figure>
-  </div>
-
-  <div class="figrow">
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-5.jpeg?v=2" alt="With a black belt in Osaka" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption hidden></figcaption>
-    </figure>
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-6.jpeg?v=2" alt="After training in Japan" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption hidden></figcaption>
-    </figure>
-  </div>
-
-  <figure class="figure">
-    <img class="photo" src="abroad-japan-7.jpeg?v=2" alt="Group photo after training in Osaka" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-    <figcaption hidden></figcaption>
-  </figure>
-
-  <div class="figrow">
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-8.jpeg?v=2" alt="A festival night" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption hidden></figcaption>
-    </figure>
-    <figure class="figure">
-      <img class="photo" src="abroad-japan-9.jpeg?v=2" alt="Out in Umeda, Osaka" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-      <figcaption>Umeda, Osaka.</figcaption>
-    </figure>
-  </div>
-
-  <figure class="figure">
-    <img class="photo" src="abroad-japan-10.jpeg?v=2" alt="A night out with friends" style="transform:none" data-ph="ph ph--4x3" data-label="Japan photo" onerror="phFallback(this)">
-    <figcaption hidden></figcaption>
-  </figure>
 </article>
 
 <!-- ═══════════════════ CHINA ═══════════════════ -->
@@ -376,6 +432,32 @@ document.querySelectorAll('#navLinks a').forEach(a =>
   })
 );
 document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+<script>
+/* Japan gallery: arrows, thumbnails, keyboard, caption, counter. Swiping is built into the browser. */
+(function(){
+  var g=document.getElementById('japanGallery'); if(!g) return;
+  var track=g.querySelector('.gal__track'), slides=track.children, n=slides.length;
+  var prev=g.querySelector('.gal__btn--prev'), next=g.querySelector('.gal__btn--next');
+  var cap=g.querySelector('.gal__cap'), count=g.querySelector('.gal__count b'), bar=g.querySelector('.gal__progress span');
+  var thumbs=g.querySelectorAll('.gal__thumb');
+  function pad(x){ return (x<10?'0':'')+x; }
+  function current(){ return Math.round(track.scrollLeft/track.clientWidth); }
+  function go(i){ i=Math.max(0,Math.min(n-1,i)); track.scrollTo({left:i*track.clientWidth}); }
+  function update(){ var i=current();
+    cap.textContent=slides[i].getAttribute('data-cap')||''; count.textContent=pad(i+1);
+    bar.style.width=((i+1)/n*100)+'%'; prev.disabled=i===0; next.disabled=i===n-1;
+    thumbs.forEach(function(t,k){ t.classList.toggle('is-on',k===i); });
+    var t=thumbs[i], box=t.parentNode; box.scrollTo({left:t.offsetLeft-box.clientWidth/2+t.clientWidth/2,behavior:'smooth'}); }
+  prev.addEventListener('click',function(){ go(current()-1); });
+  next.addEventListener('click',function(){ go(current()+1); });
+  thumbs.forEach(function(t,k){ t.addEventListener('click',function(){ go(k); }); });
+  track.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){e.preventDefault();go(current()-1);} if(e.key==='ArrowRight'){e.preventDefault();go(current()+1);} });
+  var tm; track.addEventListener('scroll',function(){ clearTimeout(tm); tm=setTimeout(update,60); });
+  window.addEventListener('resize',function(){ go(current()); });
+  update();
+})();
 </script>
 
 </body>
