@@ -1,0 +1,10 @@
+# Everything real is open to search engines.
+User-agent: *
+Allow: /
+
+# The v1–v16 files are old design samples kept for reference only.
+# They are near-duplicates of the home page, so keep them out of search.
+Disallow: /v
+Disallow: /travel.html
+
+Sitemap: https://haazem-t.github.io/sitemap.xml
