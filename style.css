@@ -616,6 +616,10 @@ p{ margin:0; }
 .figrow{ display:grid; gap:20px; margin-top:44px;
   grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .figrow .figure{ margin-top:0; }
+/* A figure that should stay small — a certificate or a diagram that
+   would shout if it ran the full width of the column. */
+.figure--sm{ max-width:430px; }
+
 @media (max-width:760px){ .figrow{ grid-template-columns:1fr; } }
 
 /* jump menu at the top of a long detail page */
