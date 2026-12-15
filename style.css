@@ -164,6 +164,7 @@ p{ margin:0; }
 .photo--4x3{ aspect-ratio:4/3; }
 .photo--1x1{ aspect-ratio:1/1; }
 .photo--16x9{ aspect-ratio:16/9; }
+.photo--3x4{ aspect-ratio:3/4; }   /* tall photos, so they are not cropped to a letterbox */
 .card .photo{ border-radius:0; border:0; border-bottom:1px solid var(--line); }
 
 .reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
@@ -186,6 +187,7 @@ p{ margin:0; }
 .frame--4x3 { aspect-ratio:4/3; }
 .frame--1x1 { aspect-ratio:1/1; }
 .frame--16x9{ aspect-ratio:16/9; }
+.frame--3x4{ aspect-ratio:3/4; }
 
 /* The photo drifts from slightly enlarged to nearly settled as it passes.
    It stays above 1.04 so the slide never exposes an edge. */
