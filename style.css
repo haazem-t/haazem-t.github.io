@@ -621,6 +621,7 @@ p{ margin:0; }
 /* A figure that should stay small — a certificate or a diagram that
    would shout if it ran the full width of the column. */
 .figure--sm{ max-width:430px; }
+.figure--md{ max-width:720px; }  /* diagrams: wide enough to label, not full bleed */
 
 @media (max-width:760px){ .figrow{ grid-template-columns:1fr; } }
 
